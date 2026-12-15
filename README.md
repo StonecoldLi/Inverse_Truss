@@ -33,7 +33,7 @@
 使用 Python 3.10，在仓库根目录运行。以下用例覆盖数据契约、几何去重、荷载子空间和三张标准结构卡，无需训练数据、GPU 或商业求解器。
 
 ```bash
-python -m pip install "numpy==2.2.6" "scipy==1.15.3" "networkx==3.4.2" "pytest==9.1.1"
+python -m pip install "numpy==2.2.6" "scipy==1.15.3" "networkx==3.4.2" "mpmath==1.3.0" "pytest==9.1.1"
 python -B -m pytest -q -p no:cacheprovider Phase_2/tests/test_p2_0_contract.py::test_contract_or_fixture Phase_2/tests/test_p2_1a_cards.py
 ```
 
