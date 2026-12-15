@@ -1,0 +1,92 @@
+{
+  "version": "P2-PILOT-V1.2",
+  "contract": "unified-spatial-v1",
+  "frozen_for": "P2.1-B and subsequent compatible stages",
+  "source_sha256": "746E223E68E060E74ED209A3533FD68B7F1F19DC6656D8420E3013BFDB950E70",
+  "scope": "Synthetic ideal pinned axial members, linear elastic small displacements. No design certification. No force cases or result labels in P2.1-B.",
+  "units": "SI",
+  "material": {
+    "E_Pa": 206000000000,
+    "nu": 0.3,
+    "density_kg_m3": 7850
+  },
+  "sections": {
+    "upper_chord": {
+      "outer_diameter_m": 0.159,
+      "wall_m": 0.006
+    },
+    "lower_chord": {
+      "outer_diameter_m": 0.159,
+      "wall_m": 0.006
+    },
+    "web": {
+      "outer_diameter_m": 0.114,
+      "wall_m": 0.004
+    }
+  },
+  "supports": {
+    "F1": {
+      "corners": "XYZ",
+      "other_perimeter": "",
+      "interior": ""
+    },
+    "C1": {
+      "j_min_max": "YZ",
+      "extra_at_0_0": "X"
+    },
+    "C2": {
+      "corners": "XYZ",
+      "other_perimeter": "Z",
+      "interior": ""
+    }
+  },
+  "support_level": "actual upper node elevation",
+  "fixed_translation_m": 0,
+  "sections_reference": [
+    {
+      "standard": "GB/T 8162-2018",
+      "role": "tube reference only",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=09C5862DBA6CDD8D5E388C4516F5D579"
+    },
+    {
+      "standard": "GB/T 17395-2024",
+      "role": "dimension reference only",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=D0312C0534BD7B987D945321BAB7B778"
+    },
+    {
+      "standard": "GB/T 17395-2008",
+      "role": "historical superseded reference only, not applied"
+    }
+  ],
+  "assumption": "nominal synthetic tube sizes, axial tension and compression, no joint bypass or extra constraints",
+  "effective_length_factor": 1,
+  "member_formula": {
+    "inner_diameter_m": "Do-2t",
+    "area_m2": "pi*(Do^2-Di^2)/4",
+    "gyration_radius_m": "sqrt(Do^2+Di^2)/4"
+  },
+  "checks": {
+    "dense": [
+      "S1",
+      "S2"
+    ],
+    "sparse": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "relative_symmetry_limit": 1e-12,
+    "eigen_residual_limit": 1e-9,
+    "positive_ratio_lower_exclusive": 1e-10,
+    "manual_condition_above": 100000000,
+    "extreme_eigen_solver": {
+      "which": [
+        "SA",
+        "LA"
+      ],
+      "k": 1,
+      "tol": 1e-10,
+      "maxiter": 5000
+    }
+  }
+}

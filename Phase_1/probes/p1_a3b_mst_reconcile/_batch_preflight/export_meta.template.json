@@ -1,0 +1,50 @@
+{
+  "engineering_id": null,
+  "mst_version_and_build": null,
+  "model_grd": "model.grd",
+  "case_id_mapping_and_units": {
+    "geometry_length": null,
+    "force": null,
+    "displacement": null,
+    "native_axes": null,
+    "axis_and_axial_force_signs": null
+  },
+  "analysis": {
+    "run_mode": null,
+    "geometric_nonlinearity_enabled": null,
+    "standard_values_for_combination_displacement": null,
+    "solver_settings_evidence": []
+  },
+  "model": {
+    "member_type": null,
+    "section_material_reference": null,
+    "supports_reference": null,
+    "support_coordinate_frame": null,
+    "springs_offsets_unilateral_supports": null
+  },
+  "weight": {
+    "node_type": null,
+    "automatic_member_self_weight": null,
+    "gravity_direction_and_value": null,
+    "ball_weight_option_or_factor": null,
+    "additional_node_mass_present": null,
+    "additional_node_mass_reference": null,
+    "static_weight_evidence": []
+  },
+  "cases": {
+    "basic_load_table": null,
+    "combination_table": "load_combinations.txt",
+    "case_map_if_ids_change": null,
+    "verified_paired_combination": null
+  },
+  "outputs": {
+    "mst_native_text": "model.log",
+    "native_basic_reactions": null,
+    "native_combination_reaction_export_type": null,
+    "native_combination_reactions": null,
+    "high_precision_basis_source": "model.grd",
+    "apdl_interface": "model.dat",
+    "apdl_driver": null,
+    "original_settings_images_or_tables": []
+  }
+}

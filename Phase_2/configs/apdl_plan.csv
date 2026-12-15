@@ -1,0 +1,13 @@
+job,seat_id,mode,load_ids,modal
+d01,seat_00,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,1
+d02,seat_04,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d03,seat_08,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d04,seat_12,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d05,seat_16,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d06,seat_20,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d07,seat_24,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d08,seat_28,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d09,seat_34,H,D|Lr|W+X|W-X|W+Y|W-Y|S_half|S_full|C06,0
+d10,seat_00,M,C06|W+X,1
+d11,seat_00,A,C06|W+X,1
+d12,seat_00,G,C06|W+X,1

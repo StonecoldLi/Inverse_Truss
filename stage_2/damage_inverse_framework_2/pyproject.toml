@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truss-inverse2"
+version = "0.1.0"
+description = "Distributional damage inversion for ANSYS v2 2D trusses"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.21", "torch>=1.12", "torch-geometric>=2.3,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

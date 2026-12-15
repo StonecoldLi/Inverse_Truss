@@ -1,0 +1,104 @@
+case_id,layer,cohort,fixture,expected
+B-G-ANGLE-5000-FAIL,upstream,upstream,25×25 格高度比 0.1 全角筛,min_angle_below_30
+B-G-ANGLE-5000-PASS,upstream,upstream,25×25 格高度比 1/18 全角筛,pass
+B-G-ANGLE-BOUNDARY-LOW,upstream,upstream,临界高跨比减 1e-6,pass
+B-G-ANGLE-BOUNDARY-EQUAL,upstream,upstream,角筛 30 度等号,pass
+B-G-ANGLE-BOUNDARY-HIGH,upstream,upstream,临界高跨比加 1e-6,min_angle_below_30
+B-G-ANGLE-RECTANGLE,upstream,upstream,0.03×0.05 矩形锥高 1/18,min_angle_below_30
+B-G-ANGLE-OUTWARD,upstream,upstream,入射向量真实钝角,pass
+B-G-DEPTH-CYLINDER-FAIL,upstream,upstream,圆柱边格厚宽比 1/50,inverted_pyramid
+B-G-DEPTH-CYLINDER-PASS,upstream,upstream,圆柱边格厚宽比 1/20,pass
+B-G-DEPTH-OFF-DIAGONAL,upstream,upstream,偏移下点两延拓面,opposite_face_signs
+B-G-DEPTH-DEGENERATE,upstream,upstream,投影竖直退化,degenerate_pyramid_face
+B-G-DEPTH-ZERO,upstream,upstream,面深零,insufficient_pyramid_depth
+B-G-DEPTH-EQUALITY,upstream,upstream,面深等于一毫米,insufficient_pyramid_depth
+B-G-DEPTH-REINDEX,upstream,upstream,两面深度点序还原,identical
+B-G-SPHERE-SHORT-SPAN,upstream,upstream,6×5 误用短边测矢,sphere_domain_exceeded
+B-G-SPHERE-DIAGONAL-POSITIVE,upstream,upstream,外接圆直径测矢而保持矢高,pass
+B-G-SPHERE-TANGENT,upstream,upstream,球面投影相切,pass
+B-G-SPHERE-OUTSIDE,upstream,upstream,越界一微米,sphere_domain_exceeded
+B-G-NODE-DUPLICATED,upstream,upstream,重复节点,duplicate_node
+B-G-ROLE-WRONG,upstream,upstream,连接层别不符,wrong_layer_edge
+B-G-MEMBER-MISSING,upstream,upstream,漏连一杆,missing_member
+B-G-MEMBER-MISWIRED,upstream,upstream,同数量换边,miswired_member_same_count
+B-G-NODE-ISOLATED,upstream,upstream,孤立节点,isolated_node
+B-G-CLEARANCE-CROSS,upstream,upstream,无共端点交叉,tube_clearance_violation
+B-G-CLEARANCE-SEPARATION,upstream,upstream,六十毫米管错开一毫米,tube_clearance_violation
+B-G-CLEARANCE-ADJACENT,upstream,upstream,共节点不计净距,pass
+B-G-CLEARANCE-WIDE,upstream,upstream,宽相位与全对违例集合,equal
+B-G-TARGET-SCALING,upstream,upstream,旧卡 F1 整体放大千倍经正式入口,target_param_mismatch
+B-G-TARGET-RADIUS,upstream,upstream,旧卡 C2 半径 1.45D 经正式入口,target_param_mismatch
+B-G-LEGACY-STATIC,upstream,upstream,17×17 旧编号只读审计,89_conflicts_plus_diagonals
+B-KIN-01,upstream,upstream,F1 仅六约束,mechanism_or_nonpositive_stiffness
+B-KIN-02,upstream,upstream,误锁一排,support_dof_mismatch
+B-KIN-03,upstream,upstream,多正根及零根,mechanism_or_nonpositive_stiffness
+B-SEAL-01,upstream,upstream,完整离线签核样例,accepted
+B-SEAL-02,upstream,upstream,替换 JSON,manual_packet_asset_changed
+B-SEAL-03,upstream,upstream,缺一项,manual_review_count
+B-SEAL-04,upstream,upstream,正文错配,manual_work_order_mismatch
+B-SEAL-05,upstream,upstream,运行号错配,manual_run_mismatch
+B-SEAL-06,upstream,upstream,更换 PNG,manual_packet_asset_changed
+B-SEAL-07,upstream,upstream,缺层别核对,manual_row_not_signed_pass
+B-SEAL-08,upstream,upstream,日期过早,manual_date_stale
+B-SEAL-09,upstream,upstream,同节点数换卡,manual_row_binding
+B-SEAL-10,upstream,upstream,缺核图人,manual_reviewer_missing
+B-RENDER-DRAWS,upstream,upstream,六点无放回且行置换一致,18 distinct card/node pairs under table order; drawing invariant to node rows
+B-GROUP-01,upstream,upstream,同父三卡三键,accepted
+B-GROUP-02,upstream,upstream,错用相同几何键,card_parent_or_geometry_id_mismatch
+C-G-CARDS,geometry,development,三卡正式几何及目标声明与实际力摘要,accept
+C-G-SCALE,geometry,development,F1 千倍正式几何入口,target_param_mismatch
+C-G-RADIUS,geometry,development,C2 半径 1.45D 正式几何入口,target_param_mismatch
+C-G-TARGET,geometry,development,小夹具 C2 改坐标经样板校验,target_param_mismatch
+C-G-DECL,geometry,development,C2 仅错报半径,target_declaration_mismatch
+C-G-IDENTITY,geometry,development,C2 更换身份,geometry_identity_mismatch
+C-G-SHUFFLE,geometry,development,节点与坐标同步乱序且元数据单独置换,accept
+C-G-SWAP,geometry,development,双向表同步错配,source_mapping_unverified
+C-G-COLLINEAR,geometry,development,三维共线,degenerate_pyramid_face
+C-G-DEPTH,geometry,development,水平面深度精确一毫米,insufficient_pyramid_depth
+C-G-MIXED,geometry,development,四根混径管最小轴距与最差余量分离,accept
+C-G-TOUCH,geometry,development,净距临界,tube_clearance_violation
+C-G-BROAD,geometry,development,混径宽相位与穷举,accept
+C-G-CONFIG,geometry,development,两张冻结表逐席对照,accept
+C-KIN-01,kinematics,development,三角点六锁翘曲机构,mechanism_or_nonpositive_stiffness
+C-KIN-02,kinematics,development,F1 边排多锁 Z,support_dof_mismatch
+C-KIN-03,kinematics,development,稀疏零小根,mechanism_or_nonpositive_stiffness
+C-KIN-04,kinematics,development,旧 F1 混径稀密极根交叉,pass
+C-KIN-05,kinematics,development,注入不收敛,eigensolver_nonconvergence
+C-KIN-06,kinematics,development,刚度不对称,stiffness_not_symmetric
+C-KIN-07,kinematics,development,根比等于 1e-10,mechanism_or_nonpositive_stiffness
+C-KIN-08,kinematics,development,条件数大于 1e8,spectrum_review_required
+C-KIN-09,kinematics,development,条件数等于 1e8,pass
+C-KIN-10,kinematics,development,C1 错锁 X,support_dof_mismatch
+C-KIN-11,kinematics,development,腹杆错径,section_mismatch
+C-KIN-12,kinematics,development,错误特征向量,spectral_residual_exceeded
+C-S-01,sampling,development,同用途 36 席仅 35 个独立组,same_use_repeated_group
+C-S-02,sampling,development,末席第 20 抽首次合格,filled
+C-S-03,sampling,development,末席连续 20 抽失败,attempt_limit
+C-S-04,sampling,development,跨用途重复,split_cross_group
+C-S-05,sampling,development,占用历史父组,upstream_duplicate
+C-S-06,sampling,development,首抽倒锥不再抽,deterministic_or_unresolved
+C-S-07,sampling,development,非字符串父组,invalid_source_identity
+C-S-08,sampling,development,隔离组不得分配,split_quarantined_group
+C-S-09,sampling,development,完整独立分配,accepted
+C-S-10,sampling,development,目的码和抽次不碰撞,792
+C-S-11,sampling,development,审查席互换,star_identity
+C-REG-01,registry,development,漏项,missing
+C-REG-02,registry,development,换码,wrong_outcome
+C-REG-03,registry,development,重复项,duplicate
+C-REG-04,registry,development,空实测,empty_measurement
+C-REG-05,registry,development,异常不能代替拒绝,failure
+C-REG-06,registry,development,替换编号,unregistered
+C-SEAL-01,review,development,九星加拒收和补样覆盖,accepted
+C-SEAL-02,review,development,少签一条,manual_review_count
+C-SEAL-03,review,development,核图项重复,manual_row_binding
+C-SEAL-04,review,development,替换运行号,manual_run_mismatch
+C-SEAL-05,review,development,错误正文摘要,manual_work_order_mismatch
+C-SEAL-06,review,development,更换图片,manual_packet_asset_changed
+C-SEAL-07,review,development,更换几何文件,manual_packet_asset_changed
+C-SEAL-08,review,development,相连杆号变化,manual_row_binding
+C-SEAL-09,review,development,人工判返工,manual_row_not_signed_pass
+C-SEAL-10,review,development,复核日期过期,manual_date_stale
+C-SEAL-11,review,development,缺核图人,manual_reviewer_missing
+C-SEAL-12,review,development,异常谱矩阵换绑,manual_row_binding
+C-SEAL-13,review,development,谱表摘要变化,manual_packet_asset_changed
+C-SEAL-14,review,development,缺补样核图,manual_review_count

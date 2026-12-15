@@ -1,0 +1,23 @@
+{
+  "dataset_root": "test_1/dataset_v2",
+  "split_path": "damage_inverse_framework_2/splits/interpolation.json",
+  "output_checkpoint": "damage_inverse_framework_2/runs/distribution_gnn/best.pt",
+  "seed": 20260915,
+  "split_keys": {"train": "train", "val": "val"},
+  "features": {
+    "task": "inverse",
+    "include_displacements": true,
+    "include_frequencies": true,
+    "n_modes": 8,
+    "states": [0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50],
+    "sensor_fraction_min": 1.0,
+    "sensor_fraction_max": 1.0,
+    "displacement_noise_std": 0.0,
+    "frequency_noise_std": 0.0,
+    "verify_pairs": true,
+    "cache_in_memory": false
+  },
+  "model": {"name": "distribution_gnn", "hidden_dim": 128, "num_layers": 4, "heads": 4, "dropout": 0.1},
+  "training": {"batch_size": 32, "num_workers": 0, "epochs": 200, "learning_rate": 0.001, "weight_decay": 0.00001, "lr_patience": 10, "early_stopping_patience": 30},
+  "loss": {"nll_weight": 1.0, "brier_weight": 0.2, "ranking_weight": 0.2, "grad_clip": 5.0}
+}

@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "p1-a3b-mst-neutral-2"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "const": {
+        "length": "m",
+        "force": "N",
+        "stress": "Pa",
+        "mass": "kg",
+        "temperature_difference": "K"
+      }
+    },
+    "mother_geometry_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "load_basis_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "split_role": {
+      "enum": [
+        "unassigned",
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "node_dofs": {
+          "const": [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "xyz_m": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "xyz_m"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "endpoints": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "nominal_area": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "nominal_modulus": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "density": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "poisson": {
+                "type": "number",
+                "exclusiveMinimum": -1,
+                "exclusiveMaximum": 0.5
+              },
+              "role": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "endpoints",
+              "nominal_area",
+              "nominal_modulus",
+              "density",
+              "poisson",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "restraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dof": {
+                "enum": [
+                  "UX",
+                  "UY",
+                  "UZ"
+                ]
+              }
+            },
+            "required": [
+              "node",
+              "dof"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "family",
+        "node_dofs",
+        "nodes",
+        "members",
+        "restraints"
+      ],
+      "additionalProperties": false
+    },
+    "physics": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "enum": [
+                  "SW",
+                  "G_roof",
+                  "Q1",
+                  "W1"
+                ]
+              },
+              "includes_self_weight": {
+                "type": "boolean"
+              },
+              "loads": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "node": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "dof": {
+                      "enum": [
+                        "UX",
+                        "UY",
+                        "UZ"
+                      ]
+                    },
+                    "force_n": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "node",
+                    "dof",
+                    "force_n"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "includes_self_weight",
+              "loads"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "combinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "coefficients": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "id",
+              "coefficients"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "self_weight_mode": {
+          "const": "explicit_nodal_in_SW_only_no_solver_gravity"
+        }
+      },
+      "required": [
+        "basis",
+        "combinations",
+        "self_weight_mode"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "member_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mechanism": {
+                "enum": [
+                  "axial_area_loss",
+                  "axial_modulus_loss"
+                ]
+              },
+              "ratio": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [
+              "member_id",
+              "mechanism",
+              "ratio"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "damage_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "damage_mechanism": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "axial_area_loss",
+              "axial_modulus_loss"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "state_space": {
+          "const": "member_axial_loss"
+        }
+      },
+      "required": [
+        "members",
+        "damage_count",
+        "damage_mechanism",
+        "state_space"
+      ],
+      "additionalProperties": false
+    },
+    "capability_profile": {
+      "type": "object",
+      "properties": {
+        "damage_mechanism": {
+          "const": [
+            "axial_area_loss",
+            "axial_modulus_loss"
+          ]
+        },
+        "quality_level": {
+          "const": "probe_only"
+        }
+      },
+      "required": [
+        "damage_mechanism",
+        "quality_level"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "beam188": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "member_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "node_dofs": {
+                "const": [
+                  "UX",
+                  "UY",
+                  "UZ",
+                  "ROTX",
+                  "ROTY",
+                  "ROTZ"
+                ]
+              },
+              "iy_m4": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "iz_m4": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "j_m4": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "local_z_hint": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "member_id",
+              "node_dofs",
+              "iy_m4",
+              "iz_m4",
+              "j_m4",
+              "local_z_hint"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "elastic_supports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dof": {
+                "enum": [
+                  "UX",
+                  "UY",
+                  "UZ",
+                  "ROTX",
+                  "ROTY",
+                  "ROTZ"
+                ]
+              },
+              "stiffness": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "N/m",
+                  "N*m/rad"
+                ]
+              }
+            },
+            "required": [
+              "node",
+              "dof",
+              "stiffness",
+              "unit"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "uniform_temperature": {
+          "type": "object",
+          "properties": {
+            "delta_t_k": {
+              "type": "number"
+            },
+            "alpha_per_k": {
+              "type": "number"
+            },
+            "reference_temperature_k": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "delta_t_k",
+            "alpha_per_k",
+            "reference_temperature_k"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "coordinate_system": {
+      "const": {
+        "handedness": "right",
+        "positive_z": "up"
+      }
+    },
+    "static_self_weight": {
+      "type": "object",
+      "properties": {
+        "effective_acceleration_m_s2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source": {
+          "const": "paired_APDL_ACEL"
+        },
+        "mst_setting_status": {
+          "const": "no_separate_settings_record_in_input"
+        },
+        "use": {
+          "const": "static_SW_only"
+        }
+      },
+      "required": [
+        "effective_acceleration_m_s2",
+        "source",
+        "mst_setting_status",
+        "use"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "units",
+    "mother_geometry_id",
+    "load_basis_id",
+    "split_role",
+    "model",
+    "physics",
+    "state",
+    "capability_profile",
+    "provenance",
+    "coordinate_system",
+    "static_self_weight"
+  ],
+  "additionalProperties": false
+}

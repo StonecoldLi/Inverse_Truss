@@ -1,0 +1,150 @@
+case_id,layer,cohort,clause,fixture,expected
+A11-01,contract,original,§1.1,完整 L0/L1 解析夹具,accept
+A11-02,contract,original,§1.1,健康空表、分项质量与节点重力,accept
+A11-03,contract,original,§1.1,同号基、直解、重构和模态键,accept
+A11-04,contract,original,§1.1,浮点、ID、连边可逆,accept
+A11-05,contract,original,§1.1,虚构杆,unknown_damage_member
+A11-06,contract,original,§1.1,同杆异幅,repeated_damage_member
+A11-07,contract,original,§1.1,缺损伤量,damage_missing_amplitude
+A11-08,contract,original,§1.1,响应状态未注册,orphan_response
+A11-09,contract,original,§1.1,响应同键覆盖,duplicate_response_key
+A11-10,contract,original,§1.1,源长度冒名,unit_masquerade
+A11-11,contract,original,§1.1,缺杆逆表,missing_inverse_map
+A11-12,contract,original,§1.1,同坐标换边,topology_changed
+A11-13,contract,original,§1.1,双自重标志,duplicate_self_weight_tag
+A11-14,contract,original,§1.1,未标记重复自重,hidden_duplicate_self_weight
+A11-15,contract,original,§1.1,自动重力叠加,automatic_plus_explicit_gravity
+A11-16,contract,original,§1.1,同组跨集,forced_cross_group
+A11-17,contract,original,§1.1,同杆同幅重复,repeated_damage_member
+A11-18,contract,original,§1.1,多杆损伤,multi_member_damage
+A11-19,contract,original,§1.1,重复通道,duplicate_response_channel
+A11-20,contract,original,§1.1,节点力单位放大千倍,unit_masquerade
+A11-21,contract,original,§1.1,正负零与力序,accept
+A11-22,contract,original,§1.1,M/A/G 状态可独立寻址,accept
+A11-23,contract,additional,§1.1,平移后沿用旧几何键,geometry_identity_mismatch
+A11-24,contract,additional,§1.1,名义 E 改变后沿用旧配置键,mech_config_identity_mismatch
+A11-25,contract,additional,§1.1,上游身份更新后旧响应,orphan_response
+A11-26,contract,additional,§1.1,无外部参照换边沿用旧键,geometry_identity_mismatch
+A11-27,contract,additional,§1.1,无向端点反转与有符号零,accept
+A11-28,contract,additional,§1.1,双向杆映射同步调换,source_member_mismatch
+A11-29,contract,additional,§1.1,同右手坐标系强行翻轴,axis_convention
+A11-30,contract,additional,§1.1,非恒等合法重编号反译,accept
+A11-31,contract,additional,§1.1,至少10节点的 L1 到 L4 规范顺序,accept
+A11-32,contract,additional,§1.1,无独立合力时正负抵消的暗重复,hidden_duplicate_self_weight
+A11-33,contract,additional,§1.1,分拆重复自重,hidden_duplicate_self_weight
+A11-34,contract,additional,§1.1,缺自重分项,self_weight_missing
+A11-35,contract,additional,§1.1,联动面积损失错误沿用健康重力,self_weight_mismatch
+A11-36,contract,additional,§1.1,健康与 M/A/G 端点差量及零自重系数,accept
+A11-37,contract,additional,§1.1,只有 OOD 名称,missing_load_entity
+A11-38,contract,additional,§1.1,只有探针名称,missing_load_entity
+A11-39,contract,additional,§1.1,候选力指纹错误,load_fingerprint_mismatch
+A11-40,contract,additional,§1.1,候选自由掩码错误,load_binding_mismatch
+A11-41,contract,additional,§1.1,独立来源缺证,ood_source_unverified
+A11-42,contract,additional,§1.1,OOD 与探针实体完整,accept
+A11-43,contract,additional,§1.1,特征通道带状态 ID,feature_domain_leakage
+A11-44,contract,additional,§1.1,特征通道带轴力标签,feature_domain_leakage
+A11-45,contract,additional,§1.1,特征中嵌套标签,feature_domain_leakage
+A11-46,contract,additional,§1.1,失败响应,response_not_verified
+A11-47,contract,additional,§1.1,完整原始输出及核验绑定夹具,accept
+A11-48,contract,additional,§1.1,响应和实际力解绑,response_evidence_binding
+A11-49,contract,additional,§1.1,历史记录越级,legacy_training_forbidden
+A11-50,contract,additional,§1.1,快速指纹替代主键,geometry_identity_mismatch
+A11-51,contract,additional,§1.1,损伤量为零,invalid_damage
+A11-52,contract,additional,§1.1,损伤量为一,invalid_damage
+A11-53,contract,additional,§1.1,两求解器共用局部模态簇号,accept
+A11-54,contract,additional,§1.1,非长度物理量单位错配,unit_masquerade
+A11-55,contract,additional,§1.1,第二基荷载夹带未标记的结构自重,hidden_duplicate_self_weight
+A11-56,contract,additional,§1.1,替换 OOD 实体并重算摘要但沿用旧来源,ood_source_unverified
+A11-57,contract,additional,§1.1,独立分项来源证实成比例的面荷载,accept
+DE-01,grouping,original,§1.2,重排及刚体变换,merge
+DE-02,grouping,original,§1.2,量化降精度与乱序,merge
+DE-03,grouping,original,§1.2,同父异曲率,merge
+DE-04,grouping,original,§1.2,A-B 同父及 B-C 近重复并强拆链端,one_transitive_group
+DE-05,grouping,original,§1.2,同拓扑两倍尺度,distinct
+DE-06,grouping,original,§1.2,坐标过线而杆长超差,isolate
+DE-07,grouping,original,§1.2,双界等号,merge
+DE-08,grouping,original,§1.2,同用途复本仅计一个父组,correct
+DE-09,grouping,original,§1.2,注入全并组,reject
+DE-10,grouping,original,§1.2,注入全隔离,reject
+DE-11,grouping,original,§1.2,同父原位换边,topology_error
+DE-12,grouping,original,§1.2,不对称镜像,distinct
+DE-13,grouping,original,§1.2,精度未知,isolate
+DE-14,grouping,original,§1.2,搜索限步,isolate
+DE-15,grouping,original,§1.2,首个同构失败后命中正旋转,merge
+DE-16,grouping,additional,§1.2,同父正方形替换对角杆,topology_error
+DE-17,grouping,additional,§1.2,正方形合法重编号,merge
+DE-18,grouping,additional,§1.2,四点路径小数乱序换边,topology_error
+DE-19,grouping,additional,§1.2,四点路径合法乱序,merge
+DE-20,grouping,additional,§1.2,旋转后非对称换边,topology_error
+DE-21,grouping,additional,§1.2,星图中心上移0.16毫米,merge
+DE-22,grouping,additional,§1.2,传递闭包缺 BC,pair_coverage_incomplete
+DE-23,grouping,additional,§1.2,重复几何 ID,duplicate_geometry_id
+DE-24,grouping,additional,§1.2,反向重复对,duplicate_pair
+DE-25,grouping,additional,§1.2,清单陌生端点,unknown_pair_member
+DE-26,grouping,additional,§1.2,空白来源双倍尺度,distinct
+DE-27,grouping,additional,§1.2,整分量隔离,split_quarantined_group
+DE-28,grouping,additional,§1.2,同用途重复占席,same_use_repeated_group
+DE-29,grouping,additional,§1.2,分层格点同父异曲率乱序,merge
+DE-30,grouping,additional,§1.2,同构异尺度保守预筛,distinct
+DE-31,grouping,additional,§1.2,对称旋转且声明不同轴系而无父节点键,isolate
+P2-A-L-01,projection,original,§1.3,解析 t=0,in_existing_load_space
+P2-A-L-02,projection,original,§1.3,解析 t=0.299,in_existing_load_space
+P2-A-L-03,projection,original,§1.3,存储的 FP64 近界向量,in_existing_load_space
+P2-A-L-04,projection,original,§1.3,解析 t=0.301,novel
+P2-A-L-05,projection,original,§1.3,解析 t=1,novel
+P2-A-L-06,projection,original,§1.3,候选缩放25倍,novel
+P2-A-L-07,projection,original,§1.3,换支承前后,in_existing_load_space->novel
+P2-A-L-08,projection,original,§1.3,纯约束外力,candidate_at_or_below_free_force_floor
+P2-A-L-09,projection,original,§1.3,4000 行近共线原列,in_existing_load_space
+P2-A-L-10,projection,original,§1.3,空基,empty_basis
+P2-A-L-11,projection,original,§1.3,有效秩为零,zero_effective_rank
+P2-A-L-12,projection,original,§1.3,已知旧组合,known_old_combo
+P2-A-L-13,projection,original,§1.3,非独立来源,source_not_independent
+P2-A-L-14,projection,original,§1.3,全力零空间,0/0/0
+P2-A-L-15,projection,original,§1.3,自由力零空间,0/0/-1
+P2-A-L-16,projection,original,§1.3,整数精确等号,novel
+P2-A-L-17,projection,original,§1.3,候选不入参考列阵,novel
+P2-A-L-18,projection,additional,§1.3,省略独立性声明,source_not_independent
+P2-A-L-19,projection,additional,§1.3,独立性为字符串 False,independent_source must be boolean when declared
+P2-A-L-20,projection,additional,§1.3,全空间秩边界下侧1.49 应为1,novel
+P2-A-L-21,projection,additional,§1.3,全空间秩边界等号1.50 应为1,novel
+P2-A-L-22,projection,additional,§1.3,全空间秩边界上侧1.51 应为2,novel
+P2-A-L-23,projection,additional,§1.3,低于删列阈值的非零原列,in_existing_load_space
+P2-A-L-24,projection,additional,§1.3,截秩后可证大于0.30,novel
+P2-A-L-25,projection,additional,§1.3,截秩后边界未决,isolate_unresolved_boundary
+P2-A-L-26,projection,additional,§1.3,通用列阵10列,novel
+P2-A-L-27,projection,additional,§1.3,显式限制8列,Basis exceeds max_columns
+P2-A-L-28,projection,additional,§1.3,自由空间秩临界与系数维度一致,novel
+A-CTRL-UNSIGNED,governance_budget,original,§0.1–0.5,同哈希未签,approval_not_explicit
+A-CTRL-OLD,governance_budget,original,§0.1–0.5,审批绑定旧版本,approval_wrong_version
+A-CTRL-PATH,governance_budget,original,§0.1–0.5,工单路径替换,approval_wrong_path
+A-CTRL-TAMPER,governance_budget,original,§0.1–0.5,封口后改一字节,seal_fingerprint_mismatch
+A-BUDGET-RACE,governance_budget,original,§0.1–0.5,两进程争最后一次离线额度,one offline reservation
+A-BUDGET-60,governance_budget,original,§0.1–0.5,MAPDL 剩余 60 秒,mapdl_no_start_window
+A-BUDGET-20,governance_budget,original,§0.1–0.5,MAPDL 剩余 20 秒,mapdl_no_start_window
+A-BUDGET-RECOVER,governance_budget,original,§0.1–0.5,完整链未结算后恢复,budget_unsettled
+A-BUDGET-MISSING,governance_budget,original,§0.1–0.5,快照缺失,budget_snapshot_missing
+A-BUDGET-DISK,governance_budget,original,§0.1–0.5,目录预算不足,disk_reserve_exceeded
+A-BUDGET-GPU,governance_budget,original,§0.1–0.5,GPU 余量为零,gpu_s_reserve_exceeded
+A-BUDGET-IMMUTABLE,governance_budget,original,§0.1–0.5,实际任务目录重复,duplicate_run_or_summary_id
+A-CTRL-REPLAY,governance_budget,additional,§0.1–0.5,重用既往直接指示,direct_authorization_not_reusable
+A-CTRL-EMPTY,governance_budget,additional,§0.1–0.5,通过状态配空封口,seal_empty
+A-CTRL-MISSING,governance_budget,additional,§0.1–0.5,缺必备摘要,seal_missing_required
+A-CTRL-WRONG-RUN,governance_budget,additional,§0.1–0.5,换封口运行号,seal_identity_mismatch
+A-BUDGET-SUMMARY,governance_budget,additional,§0.1–0.5,实际交接目录重复,duplicate_run_or_summary_id
+A-BUDGET-WRITE,governance_budget,additional,§0.1–0.5,对已存在文件二次写入,FileExistsError
+A-BUDGET-TAIL,governance_budget,additional,§0.1–0.5,事件尾丢失,budget_history_truncated
+A-BUDGET-CONFLICT,governance_budget,additional,§0.1–0.5,有效序号与快照摘要冲突,budget_history_conflict
+A-BUDGET-MISSING-RUN,governance_budget,additional,§0.1–0.5,已归档任务无对应预占,budget_history_run_missing
+A-BUDGET-12,governance_budget,additional,§0.1–0.5,12次已用再申请12次,mapdl_starts_reserve_exceeded
+A-BUDGET-CORE,governance_budget,additional,§0.1–0.5,请求侵占后续核心进程,mapdl_starts_reserve_exceeded
+A-BUDGET-S4,governance_budget,additional,§0.1–0.5,S4 申请 241 秒,mapdl_seconds_reserve_exceeded
+A-BUDGET-S5,governance_budget,additional,§0.1–0.5,S5 申请 480 秒,accepted
+A-BUDGET-S5-OVER,governance_budget,additional,§0.1–0.5,S5 申请 481 秒,mapdl_seconds_reserve_exceeded
+A-BUDGET-S1,governance_budget,additional,§0.1–0.5,S1 申请 240 秒,accepted
+A-REG-DROP,governance_budget,additional,§0.1–0.5,漏收一个 ID,missing
+A-REG-REPLACE,governance_budget,additional,§0.1–0.5,替换为陌生 ID,unregistered
+A-REG-REASON,governance_budget,additional,§0.1–0.5,实际错误码错误,wrong_outcome
+A-REG-EMPTY,governance_budget,additional,§0.1–0.5,返回空实测,empty_measurement
+A-REG-DUP,governance_budget,additional,§0.1–0.5,同一编号重复上报,duplicate
+A-REG-ZERO,governance_budget,additional,§0.1–0.5,错误分母为零,empty_registry

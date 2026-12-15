@@ -1,0 +1,1216 @@
+/BATCH
+FINISH
+/CLEAR,NOSTART
+/FILNAME,truss_gnn_enhanced_v2,1
+/TITLE,Enhanced v2 multi-topology static-modal truss graph dataset generator
+
+! ======================================================================
+! ENHANCED MULTI-TOPOLOGY 2D TRUSS GRAPH DATASET GENERATOR
+! Units: N, m, kg, s
+! Element: LINK180 (three translational DOFs; all nodes constrained in UY)
+! Graph mapping: structural nodes -> graph vertices; members -> graph edges
+!
+! USER CONTROLS
+!   STRUCTURE_MODE = 0 : interleave all six topology families
+!                  = 1 : Pratt only
+!                  = 2 : Warren only
+!                  = 3 : tower only
+!                  = 4 : Howe only
+!                  = 5 : Fink-type pitched fan truss only
+!                  = 6 : inverted triangular-outline Pratt only
+!   CASES_PER_TYPE = 1600 by default (200 eight-case groups per family).
+!   Set END_CASE=48 for a six-family, 48-case smoke test while keeping
+!   CASES_PER_TYPE=1600, so the same full-design size-rank table is used.
+!   START_CASE and END_CASE permit a reproducible partial/resumed run.
+!   NMODES = number of lowest undamped modes exported for each case.
+!   RUN_MODAL = 1 enables modal indicators; 0 keeps static outputs only.
+!   TOWER_BASE_MODE = 1 : left pin plus right vertical roller
+!                   = 2 : both base joints translation-fixed (default)
+!   DAMAGE_MODEL_MODE = 1 : section reduction only (inverse-safe default)
+!                     = 2 : modulus reduction only
+!                     = 3 : mixed section/modulus labels (forward studies)
+!   SAVE_CASE_DB = 1 : save a directly resumable case_xxxxxx.db in each
+!                  case directory after model, damage, BC and load creation
+!                = 0 : disable per-case database output to reduce disk use
+!
+! Every eight within-type cases share geometry and loading: healthy, three
+! distinct single-damage, adjacent/non-adjacent double-damage and connected/
+! separated/mixed triple-damage patterns.  The default produces 9600 cases.
+! V2 writes to dataset_v2 and never overwrites the original dataset root.
+! ======================================================================
+
+STRUCTURE_MODE=0
+CASES_PER_TYPE=2000
+START_CASE=1
+END_CASE=0
+RANDOM_SEED=20260904
+TOWER_BASE_MODE=2
+DAMAGE_MODEL_MODE=1
+SAVE_CASE_DB=1
+RUN_MODAL=1
+NMODES=8
+N_STRUCTURE_TYPES=6
+VARIANTS_PER_GEOMETRY=8
+
+E0=2.10E11
+NU0=0.30
+RHO0=7850.0
+AREA0=3.00E-4
+
+MAX_NODES=500
+MAX_ELEMENTS=1000
+MAX_LOAD_NODES=3
+! The paired healthy/damaged comparison is preserved.  Geometry, supports
+! and loads remain identical within each eight-case group.
+
+*IF,STRUCTURE_MODE,LT,0,THEN
+  STRUCTURE_MODE=0
+*ENDIF
+*IF,STRUCTURE_MODE,GT,N_STRUCTURE_TYPES,THEN
+  STRUCTURE_MODE=0
+*ENDIF
+*IF,DAMAGE_MODEL_MODE,LT,1,THEN
+  DAMAGE_MODEL_MODE=1
+*ENDIF
+*IF,DAMAGE_MODEL_MODE,GT,3,THEN
+  DAMAGE_MODEL_MODE=1
+*ENDIF
+*IF,NMODES,LT,1,THEN
+  NMODES=1
+*ENDIF
+*IF,MOD(CASES_PER_TYPE,VARIANTS_PER_GEOMETRY),NE,0,THEN
+  /COM,ERROR: CASES_PER_TYPE must be divisible by 8 in v2.
+  /EXIT,NOSAVE
+*ENDIF
+
+*IF,STRUCTURE_MODE,EQ,0,THEN
+  TOTAL_CASES=N_STRUCTURE_TYPES*CASES_PER_TYPE
+*ELSE
+  TOTAL_CASES=CASES_PER_TYPE
+*ENDIF
+! END_CASE=0 means run through TOTAL_CASES.
+*IF,START_CASE,LT,1,THEN
+  START_CASE=1
+*ENDIF
+*IF,END_CASE,LE,0,THEN
+  END_CASE=TOTAL_CASES
+*ENDIF
+*IF,END_CASE,GT,TOTAL_CASES,THEN
+  END_CASE=TOTAL_CASES
+*ENDIF
+
+! ----------------------------- arrays ---------------------------------
+*DIM,LOAD_FX,ARRAY,MAX_NODES
+*DIM,LOAD_FZ,ARRAY,MAX_NODES
+*DIM,BC_UX,ARRAY,MAX_NODES
+*DIM,BC_UY,ARRAY,MAX_NODES
+*DIM,BC_UZ,ARRAY,MAX_NODES
+*DIM,LOAD_CAND,ARRAY,MAX_NODES
+*DIM,LOADED_NODES,ARRAY,MAX_LOAD_NODES
+
+*DIM,E_AREA,ARRAY,MAX_ELEMENTS
+*DIM,E_MODULUS,ARRAY,MAX_ELEMENTS
+*DIM,E_DAMAGE,ARRAY,MAX_ELEMENTS
+*DIM,E_DAMAGE_TYPE,ARRAY,MAX_ELEMENTS
+*DIM,E_NODE_I,ARRAY,MAX_ELEMENTS
+*DIM,E_NODE_J,ARRAY,MAX_ELEMENTS
+
+*DIM,DAMAGED_IDS,ARRAY,3
+*DIM,DAMAGED_TYPES,ARRAY,3
+*DIM,DAMAGED_RATIOS,ARRAY,3
+
+*DIM,NODE_FLEX_X,ARRAY,MAX_NODES
+*DIM,NODE_FLEX_Z,ARRAY,MAX_NODES
+*DIM,NODE_FLEX_TOTAL,ARRAY,MAX_NODES
+*DIM,E_MODE_STRAIN,ARRAY,MAX_ELEMENTS
+*DIM,E_MODE_ENERGY,ARRAY,MAX_ELEMENTS
+
+*DIM,SEC_DAMAGE_LEVELS,ARRAY,7
+SEC_DAMAGE_LEVELS(1)=0.05,0.10,0.15,0.20,0.30,0.40,0.50
+*DIM,MOD_DAMAGE_LEVELS,ARRAY,3
+MOD_DAMAGE_LEVELS(1)=0.20,0.40,0.50
+*DIM,CASE_NUM,STRING,16
+*DIM,CASE_NAME,STRING,32
+*DIM,CASE_PATH,STRING,248
+*DIM,NODE_FILE,STRING,248
+*DIM,ELEM_FILE,STRING,248
+*DIM,DAMAGE_FILE,STRING,248
+*DIM,LOAD_FILE,STRING,248
+*DIM,BC_FILE,STRING,248
+*DIM,CASE_FILE,STRING,248
+*DIM,CASE_DB_FILE,STRING,248
+*DIM,MODAL_FILE,STRING,248
+*DIM,MODE_SHAPE_FILE,STRING,248
+*DIM,MODE_ENERGY_FILE,STRING,248
+*DIM,MODAL_FLEX_FILE,STRING,248
+*DIM,MANIFEST_FILE,STRING,248
+*DIM,SCHEMA_FILE,STRING,248
+
+! -------------------- element, materials and sections ------------------
+/PREP7
+ET,1,LINK180
+KEYOPT,1,2,1
+
+MP,EX,1,E0
+MP,PRXY,1,NU0
+MP,DENS,1,RHO0
+MP,EX,2,0.80*E0
+MP,PRXY,2,NU0
+MP,DENS,2,RHO0
+MP,EX,3,0.60*E0
+MP,PRXY,3,NU0
+MP,DENS,3,RHO0
+MP,EX,4,0.50*E0
+MP,PRXY,4,NU0
+MP,DENS,4,RHO0
+
+SECTYPE,1,LINK
+SECDATA,AREA0
+SECTYPE,2,LINK
+SECDATA,0.95*AREA0
+SECTYPE,3,LINK
+SECDATA,0.90*AREA0
+SECTYPE,4,LINK
+SECDATA,0.85*AREA0
+SECTYPE,5,LINK
+SECDATA,0.80*AREA0
+SECTYPE,6,LINK
+SECDATA,0.70*AREA0
+SECTYPE,7,LINK
+SECDATA,0.60*AREA0
+SECTYPE,8,LINK
+SECDATA,0.50*AREA0
+FINISH
+
+! ======================================================================
+! MACRO: deterministic Park-Miller random number in (0,1).
+! RNG_STATE is reset independently for every case in the main controller.
+! ======================================================================
+*CREATE,next_rand
+RNG_STATE=MOD(48271.0*RNG_STATE,2147483647.0)
+*IF,RNG_STATE,LE,0,THEN
+  RNG_STATE=1
+*ENDIF
+RANDU=RNG_STATE/2147483647.0
+*END
+
+! ======================================================================
+! MACRO: append one LINK180 graph edge with sequential element ID.
+! ARG1=node_i, ARG2=node_j
+! ======================================================================
+*CREATE,add_member
+NELEM=NELEM+1
+*IF,NELEM,GT,MAX_ELEMENTS,THEN
+  /COM,ERROR: MAX_ELEMENTS is too small.
+*ELSE
+  EN,NELEM,ARG1,ARG2
+  E_AREA(NELEM)=AREA0
+  E_MODULUS(NELEM)=E0
+  E_DAMAGE(NELEM)=0.0
+  E_DAMAGE_TYPE(NELEM)=0
+  E_NODE_I(NELEM)=ARG1
+  E_NODE_J(NELEM)=ARG2
+*ENDIF
+*END
+
+! ======================================================================
+! MACRO: Pratt truss.
+! Bottom chord IDs: 1..NPAN+1.  Top chord IDs: 101..100+NPAN-1.
+! Loads are eligible on top chord joints only.
+! ======================================================================
+*CREATE,build_pratt
+NELEM=0
+NCAND=0
+*DO,AR20,0,NPAN
+  N,AR20+1,AR20*PANEL,0.0,0.0
+*ENDDO
+*DO,AR20,1,NPAN-1
+  AR21=100+AR20
+  N,AR21,AR20*PANEL,0.0,HEIGHT
+  NCAND=NCAND+1
+  LOAD_CAND(NCAND)=AR21
+*ENDDO
+
+! Bottom and top chords
+*DO,AR20,1,NPAN
+  *USE,add_member,AR20,AR20+1
+*ENDDO
+*DO,AR20,1,NPAN-2
+  *USE,add_member,100+AR20,101+AR20
+*ENDDO
+
+! Verticals and end posts
+*DO,AR20,1,NPAN-1
+  *USE,add_member,AR20+1,100+AR20
+*ENDDO
+*USE,add_member,1,101
+*USE,add_member,NPAN+1,100+NPAN-1
+
+! Diagonals slope toward the center of the span.
+AR22=NPAN/2
+*DO,AR20,1,AR22-1
+  *USE,add_member,100+AR20,AR20+2
+*ENDDO
+*DO,AR20,AR22+1,NPAN-1
+  *USE,add_member,100+AR20,AR20
+*ENDDO
+
+*GET,NNODE,NODE,0,COUNT
+*END
+
+! ======================================================================
+! MACRO: Warren truss.
+! Bottom chord IDs: 1..NPAN+1.  Top chord IDs: 101..100+NPAN.
+! ======================================================================
+*CREATE,build_warren
+NELEM=0
+NCAND=0
+*DO,AR20,0,NPAN
+  N,AR20+1,AR20*PANEL,0.0,0.0
+*ENDDO
+*DO,AR20,1,NPAN
+  AR21=100+AR20
+  N,AR21,(AR20-0.5)*PANEL,0.0,HEIGHT
+  NCAND=NCAND+1
+  LOAD_CAND(NCAND)=AR21
+*ENDDO
+
+*DO,AR20,1,NPAN
+  *USE,add_member,AR20,AR20+1
+*ENDDO
+*DO,AR20,1,NPAN-1
+  *USE,add_member,100+AR20,101+AR20
+*ENDDO
+*DO,AR20,1,NPAN
+  *USE,add_member,100+AR20,AR20
+  *USE,add_member,100+AR20,AR20+1
+*ENDDO
+
+*GET,NNODE,NODE,0,COUNT
+*END
+
+! ======================================================================
+! MACRO: Howe truss.  Geometry matches the parallel-chord Pratt family,
+! while the internal diagonal orientation is reversed.
+! ======================================================================
+*CREATE,build_howe
+NELEM=0
+NCAND=0
+*DO,AR20,0,NPAN
+  N,AR20+1,AR20*PANEL,0.0,0.0
+*ENDDO
+*DO,AR20,1,NPAN-1
+  AR21=100+AR20
+  N,AR21,AR20*PANEL,0.0,HEIGHT
+  NCAND=NCAND+1
+  LOAD_CAND(NCAND)=AR21
+*ENDDO
+
+*DO,AR20,1,NPAN
+  *USE,add_member,AR20,AR20+1
+*ENDDO
+*DO,AR20,1,NPAN-2
+  *USE,add_member,100+AR20,101+AR20
+*ENDDO
+*DO,AR20,1,NPAN-1
+  *USE,add_member,AR20+1,100+AR20
+*ENDDO
+*USE,add_member,1,101
+*USE,add_member,NPAN+1,100+NPAN-1
+
+! Howe diagonals rise toward midspan and meet at the center top joint.
+AR22=NPAN/2
+*DO,AR20,2,AR22
+  *USE,add_member,100+AR20,AR20
+*ENDDO
+*DO,AR20,AR22,NPAN-2
+  *USE,add_member,100+AR20,AR20+2
+*ENDDO
+
+*GET,NNODE,NODE,0,COUNT
+*END
+
+! ======================================================================
+! MACRO: Fink-type pitched fan truss.
+! The roof chord is triangular; apex-to-quarter-point fan members augment
+! a stable triangulated web and create the characteristic Fink hierarchy.
+! ======================================================================
+*CREATE,build_fink
+NELEM=0
+NCAND=0
+AR22=NPAN/2
+*DO,AR20,0,NPAN
+  N,AR20+1,AR20*PANEL,0.0,0.0
+*ENDDO
+*DO,AR20,1,NPAN-1
+  *IF,AR20,LE,AR22,THEN
+    AR23=HEIGHT*AR20/AR22
+  *ELSE
+    AR23=HEIGHT*(NPAN-AR20)/AR22
+  *ENDIF
+  AR21=100+AR20
+  N,AR21,AR20*PANEL,0.0,AR23
+  NCAND=NCAND+1
+  LOAD_CAND(NCAND)=AR21
+*ENDDO
+
+! Bottom chord and continuous pitched roof chord.
+*DO,AR20,1,NPAN
+  *USE,add_member,AR20,AR20+1
+*ENDDO
+*USE,add_member,1,101
+*DO,AR20,1,NPAN-2
+  *USE,add_member,100+AR20,101+AR20
+*ENDDO
+*USE,add_member,100+NPAN-1,NPAN+1
+
+! Verticals and inward-oriented triangulating web.
+*DO,AR20,1,NPAN-1
+  *USE,add_member,AR20+1,100+AR20
+*ENDDO
+*DO,AR20,1,AR22-1
+  *USE,add_member,100+AR20,AR20+2
+*ENDDO
+*DO,AR20,AR22+1,NPAN-1
+  *USE,add_member,100+AR20,AR20
+*ENDDO
+
+! Fink fan members from the apex to lower quarter points.
+AR24=NPAN/4
+*USE,add_member,100+AR22,AR24+1
+*USE,add_member,100+AR22,NPAN-AR24+1
+
+*GET,NNODE,NODE,0,COUNT
+*END
+
+! ======================================================================
+! MACRO: inverted triangular-outline Pratt truss.
+! Supports and gravity-load joints lie on the upper horizontal chord;
+! the lower chord forms a downward V with maximum depth at midspan.
+! ======================================================================
+*CREATE,build_inverted_pratt
+NELEM=0
+NCAND=0
+AR22=NPAN/2
+*DO,AR20,0,NPAN
+  N,AR20+1,AR20*PANEL,0.0,0.0
+  *IF,AR20,GT,0,THEN
+    *IF,AR20,LT,NPAN,THEN
+      NCAND=NCAND+1
+      LOAD_CAND(NCAND)=AR20+1
+    *ENDIF
+  *ENDIF
+*ENDDO
+*DO,AR20,1,NPAN-1
+  *IF,AR20,LE,AR22,THEN
+    AR23=-HEIGHT*AR20/AR22
+  *ELSE
+    AR23=-HEIGHT*(NPAN-AR20)/AR22
+  *ENDIF
+  N,100+AR20,AR20*PANEL,0.0,AR23
+*ENDDO
+
+! Upper horizontal chord and lower V chord.
+*DO,AR20,1,NPAN
+  *USE,add_member,AR20,AR20+1
+*ENDDO
+*USE,add_member,1,101
+*DO,AR20,1,NPAN-2
+  *USE,add_member,100+AR20,101+AR20
+*ENDDO
+*USE,add_member,100+NPAN-1,NPAN+1
+
+! Verticals and Pratt-oriented diagonals.
+*DO,AR20,1,NPAN-1
+  *USE,add_member,AR20+1,100+AR20
+*ENDDO
+*DO,AR20,1,AR22-1
+  *USE,add_member,100+AR20,AR20+2
+*ENDDO
+*DO,AR20,AR22+1,NPAN-1
+  *USE,add_member,100+AR20,AR20
+*ENDDO
+
+*GET,NNODE,NODE,0,COUNT
+*END
+
+! ======================================================================
+! MACRO: tapered X-braced tower.
+! Left nodes: 1..NLEVEL+1.  Right nodes: 101..101+NLEVEL.
+! Wind loads are eligible on all non-base joints.
+! ======================================================================
+*CREATE,build_tower
+NELEM=0
+NCAND=0
+*DO,AR20,0,NLEVEL
+  AR21=AR20*TOWER_DZ
+  AR22=0.5*TOWER_BASE_WIDTH*(1.0-TOWER_TAPER*AR20/NLEVEL)
+  N,AR20+1,-AR22,0.0,AR21
+  N,101+AR20,AR22,0.0,AR21
+  *IF,AR20,GT,0,THEN
+    NCAND=NCAND+1
+    LOAD_CAND(NCAND)=AR20+1
+    NCAND=NCAND+1
+    LOAD_CAND(NCAND)=101+AR20
+  *ENDIF
+*ENDDO
+
+! Legs
+*DO,AR20,0,NLEVEL-1
+  *USE,add_member,AR20+1,AR20+2
+  *USE,add_member,101+AR20,102+AR20
+*ENDDO
+! Horizontal ties
+*DO,AR20,0,NLEVEL
+  *USE,add_member,AR20+1,101+AR20
+*ENDDO
+! X braces in every tower panel
+*DO,AR20,0,NLEVEL-1
+  *USE,add_member,AR20+1,102+AR20
+  *USE,add_member,101+AR20,AR20+2
+*ENDDO
+
+*GET,NNODE,NODE,0,COUNT
+*END
+
+! ======================================================================
+! MACROS: quantitative member damage.
+! Damage type 1 = cross-section reduction; type 2 = modulus reduction.
+! ARG1=element ID, ARG2=damage ratio, ARG3=section/material ID.
+! ======================================================================
+*CREATE,apply_section_damage
+EMODIF,ARG1,SECNUM,ARG3
+E_AREA(ARG1)=(1.0-ARG2)*AREA0
+E_MODULUS(ARG1)=E0
+E_DAMAGE(ARG1)=ARG2
+E_DAMAGE_TYPE(ARG1)=1
+*END
+
+*CREATE,apply_stiffness_damage
+EMODIF,ARG1,MAT,ARG3
+E_AREA(ARG1)=AREA0
+E_MODULUS(ARG1)=(1.0-ARG2)*E0
+E_DAMAGE(ARG1)=ARG2
+E_DAMAGE_TYPE(ARG1)=2
+*END
+
+! ======================================================================
+! MACRO: in-plane supports plus UY=0 pseudo-2D constraint.
+! ======================================================================
+*CREATE,apply_boundary
+ALLSEL,ALL
+D,ALL,UY,0.0
+*IF,STRUCTURE_TYPE,NE,3,THEN
+  D,1,UX,0.0
+  D,1,UZ,0.0
+  AR20=NPAN+1
+  D,AR20,UZ,0.0
+  BC_UX(1)=1
+  BC_UZ(1)=1
+  BC_UZ(AR20)=1
+*ELSE
+  D,1,UX,0.0
+  D,1,UZ,0.0
+  BC_UX(1)=1
+  BC_UZ(1)=1
+  *IF,TOWER_BASE_MODE,EQ,1,THEN
+    D,101,UZ,0.0
+    BC_UZ(101)=1
+  *ELSE
+    D,101,UX,0.0
+    D,101,UZ,0.0
+    BC_UX(101)=1
+    BC_UZ(101)=1
+  *ENDIF
+*ENDIF
+*END
+
+! ======================================================================
+! MACRO: one to three unique nodal loads sampled without replacement.
+! Non-tower types use continuous downward FZ; tower uses coherent +/-FX.
+! ======================================================================
+*CREATE,apply_node_load
+*USE,next_rand
+NLOAD=NINT(RANDU*MAX_LOAD_NODES+0.5)
+*IF,NLOAD,GT,NCAND,THEN
+  NLOAD=NCAND
+*ENDIF
+
+*IF,STRUCTURE_TYPE,NE,3,THEN
+  *DO,AR21,1,NLOAD
+    *USE,next_rand
+    AR22=AR21-1+NINT(RANDU*(NCAND-AR21+1)+0.5)
+    AR23=LOAD_CAND(AR22)
+    LOAD_CAND(AR22)=LOAD_CAND(AR21)
+    LOAD_CAND(AR21)=AR23
+    *USE,next_rand
+    AR25=20.0+80.0*RANDU
+    F,AR23,FZ,-AR25
+    LOAD_FZ(AR23)=-AR25
+    LOADED_NODES(AR21)=AR23
+  *ENDDO
+*ELSE
+  *USE,next_rand
+  AR26=1.0
+  *IF,RANDU,LT,0.5,THEN
+    AR26=-1.0
+  *ENDIF
+  *DO,AR21,1,NLOAD
+    *USE,next_rand
+    AR22=AR21-1+NINT(RANDU*(NCAND-AR21+1)+0.5)
+    AR23=LOAD_CAND(AR22)
+    LOAD_CAND(AR22)=LOAD_CAND(AR21)
+    LOAD_CAND(AR21)=AR23
+    *USE,next_rand
+    AR25=AR26*(10.0+90.0*RANDU)
+    F,AR23,FX,AR25
+    LOAD_FX(AR23)=AR25
+    LOADED_NODES(AR21)=AR23
+  *ENDDO
+*ENDIF
+*END
+
+! ======================================================================
+! MACRO: node-level graph data.
+! ======================================================================
+*CREATE,export_node_response
+ALLSEL,ALL
+*CFOPEN,NODE_FILE(1)
+*VWRITE
+('node_id x z bc_ux bc_uy bc_uz load_fx load_fz disp_ux disp_uz')
+*GET,AR20,NODE,0,NUM,MIN
+*DOWHILE,AR20,GT,0
+  *GET,AR21,NODE,AR20,LOC,X
+  *GET,AR22,NODE,AR20,LOC,Z
+  *GET,AR23,NODE,AR20,U,X
+  *GET,AR24,NODE,AR20,U,Z
+  AR25=BC_UX(AR20)
+  AR26=BC_UY(AR20)
+  AR27=BC_UZ(AR20)
+  AR28=LOAD_FX(AR20)
+  AR29=LOAD_FZ(AR20)
+  *VWRITE,AR20,AR21,AR22,AR25,AR26,AR27,AR28,AR29,AR23,AR24
+(F10.0,1X,2(E24.16,1X),3(F2.0,1X),4(E24.16,1X))
+  *GET,AR20,NODE,AR20,NXTH
+*ENDDO
+*CFCLOS
+*END
+
+! ======================================================================
+! MACRO: element-level graph data and LINK180 axial force.
+! Positive/negative force follows the LINK180 element-axis sign convention.
+! ======================================================================
+*CREATE,export_element_response
+ALLSEL,ALL
+ETABLE,AXFORCE,SMISC,1
+*CFOPEN,ELEM_FILE(1)
+*VWRITE
+('element_id node_i node_j length area E damage_ratio damage_type axial_force')
+*DO,AR20,1,NELEM
+  *GET,AR21,ELEM,AR20,NODE,1
+  *GET,AR22,ELEM,AR20,NODE,2
+  *GET,AR23,NODE,AR21,LOC,X
+  *GET,AR24,NODE,AR21,LOC,Z
+  *GET,AR25,NODE,AR22,LOC,X
+  *GET,AR26,NODE,AR22,LOC,Z
+  AR27=SQRT((AR25-AR23)**2+(AR26-AR24)**2)
+  *GET,AR28,ELEM,AR20,ETAB,AXFORCE
+  AR29=E_AREA(AR20)
+  AR30=E_MODULUS(AR20)
+  AR31=E_DAMAGE(AR20)
+  AR32=E_DAMAGE_TYPE(AR20)
+  *VWRITE,AR20,AR21,AR22,AR27,AR29,AR30,AR31,AR32,AR28
+(3(F10.0,1X),4(E24.16,1X),F2.0,1X,E24.16)
+*ENDDO
+*CFCLOS
+ETABLE,ERAS
+*END
+
+! ======================================================================
+! MACRO: labels, loads, supports and case metadata.
+! ======================================================================
+*CREATE,export_case_metadata
+*CFOPEN,DAMAGE_FILE(1)
+*VWRITE
+('member_id damage_type damage_ratio')
+*IF,NDAMAGE,EQ,0,THEN
+  *VWRITE,0,0,0.0
+(2(F10.0,1X),E24.16)
+*ELSE
+  *DO,AR20,1,NDAMAGE
+    AR21=DAMAGED_IDS(AR20)
+    AR22=DAMAGED_TYPES(AR20)
+    AR23=DAMAGED_RATIOS(AR20)
+    *VWRITE,AR21,AR22,AR23
+(2(F10.0,1X),E24.16)
+  *ENDDO
+*ENDIF
+*CFCLOS
+
+*CFOPEN,LOAD_FILE(1)
+*VWRITE
+('load_case_id loaded_node_id Fx Fz')
+*DO,AR20,1,NLOAD
+  AR21=LOADED_NODES(AR20)
+  AR22=LOAD_FX(AR21)
+  AR23=LOAD_FZ(AR21)
+  *VWRITE,CASE_ID,AR21,AR22,AR23
+(2(F12.0,1X),2(E24.16,1X))
+*ENDDO
+*CFCLOS
+
+*CFOPEN,BC_FILE(1)
+*VWRITE
+('node_id fix_ux fix_uy fix_uz')
+*GET,AR20,NODE,0,NUM,MIN
+*DOWHILE,AR20,GT,0
+  AR21=BC_UX(AR20)
+  AR22=BC_UY(AR20)
+  AR23=BC_UZ(AR20)
+  *VWRITE,AR20,AR21,AR22,AR23
+(4(F10.0,1X))
+  *GET,AR20,NODE,AR20,NXTH
+*ENDDO
+*CFCLOS
+
+*CFOPEN,CASE_FILE(1)
+*VWRITE
+('cid st tid gid vid gs ds ls npan nlvl panel h span bw taper nn ne nd nl')
+*VWRITE,CASE_ID,STRUCTURE_TYPE,CASE_IN_TYPE,GEOMETRY_GROUP_ID,DAMAGE_VARIANT,GEOMETRY_SEED,DAMAGE_SEED,LOAD_SEED,NPAN,NLEVEL,PANEL,HEIGHT,SPAN,TOWER_BASE_WIDTH,TOWER_TAPER,NNODE,NELEM,NDAMAGE,NLOAD
+(10(F14.0,1X),5(E16.8,1X),4(F10.0,1X))
+*CFCLOS
+*END
+
+! ======================================================================
+! MACRO: modal frequencies, participation/effective mass, node mode
+! shapes, member modal strain energy and truncated modal flexibility.
+! Mode shapes from MODOPT,...,OFF are mass-matrix normalized.  A second
+! deterministic normalization makes the largest signed component +1.
+! ======================================================================
+*CREATE,export_modal_response
+*VFILL,NODE_FLEX_X(1),RAMP,0.0,0.0
+*VFILL,NODE_FLEX_Z(1),RAMP,0.0,0.0
+*VFILL,NODE_FLEX_TOTAL(1),RAMP,0.0,0.0
+
+*CFOPEN,MODAL_FILE(1)
+*VWRITE
+('mode_id frequency_hz omega_rad_s pf_x pf_z eff_mass_x eff_mass_z gen_mass')
+*CFCLOS
+*CFOPEN,MODE_SHAPE_FILE(1)
+*VWRITE
+('mode_id frequency_hz node_id x z ux_mass uz_mass ux_norm uz_norm amp_norm')
+*CFCLOS
+*CFOPEN,MODE_ENERGY_FILE(1)
+*VWRITE
+('mode_id frequency_hz element_id axial_strain modal_energy energy_fraction')
+*CFCLOS
+
+*DO,MODE_INDEX,1,NMODES
+  SET,1,MODE_INDEX
+  *GET,MODE_FREQUENCY,ACTIVE,0,SET,FREQ
+  MODE_OMEGA=6.283185307179586*MODE_FREQUENCY
+  *GET,MODE_PFX,MODE,MODE_INDEX,PFACT,,DIREC,X
+  *GET,MODE_PFZ,MODE,MODE_INDEX,PFACT,,DIREC,Z
+  *GET,MODE_EMX,MODE,MODE_INDEX,EFFM,,DIREC,X
+  *GET,MODE_EMZ,MODE,MODE_INDEX,EFFM,,DIREC,Z
+  *GET,MODE_GM,MODE,MODE_INDEX,GENM
+
+  *CFOPEN,MODAL_FILE(1),,,APPEND
+  *VWRITE,MODE_INDEX,MODE_FREQUENCY,MODE_OMEGA,MODE_PFX,MODE_PFZ,MODE_EMX,MODE_EMZ,MODE_GM
+(F8.0,1X,7(E24.16,1X))
+  *CFCLOS
+
+  MODE_MAX_COMPONENT=0.0
+  MODE_ANCHOR=0.0
+  *CFOPEN,MODE_SHAPE_FILE(1),,,APPEND
+  *GET,AR20,NODE,0,NUM,MIN
+  *DOWHILE,AR20,GT,0
+    *GET,AR21,NODE,AR20,U,X
+    *GET,AR22,NODE,AR20,U,Z
+    AR23=ABS(AR21)
+    *IF,AR23,GT,MODE_MAX_COMPONENT,THEN
+      MODE_MAX_COMPONENT=AR23
+      MODE_ANCHOR=AR21
+    *ENDIF
+    AR23=ABS(AR22)
+    *IF,AR23,GT,MODE_MAX_COMPONENT,THEN
+      MODE_MAX_COMPONENT=AR23
+      MODE_ANCHOR=AR22
+    *ENDIF
+    *IF,MODE_OMEGA,GT,1.0E-12,THEN
+      AR24=1.0/(MODE_OMEGA*MODE_OMEGA)
+      NODE_FLEX_X(AR20)=NODE_FLEX_X(AR20)+AR21*AR21*AR24
+      NODE_FLEX_Z(AR20)=NODE_FLEX_Z(AR20)+AR22*AR22*AR24
+      NODE_FLEX_TOTAL(AR20)=NODE_FLEX_TOTAL(AR20)+(AR21*AR21+AR22*AR22)*AR24
+    *ENDIF
+    *GET,AR20,NODE,AR20,NXTH
+  *ENDDO
+
+  MODE_SCALE=1.0
+  *IF,MODE_MAX_COMPONENT,GT,1.0E-30,THEN
+    MODE_SCALE=1.0/MODE_MAX_COMPONENT
+    *IF,MODE_ANCHOR,LT,0.0,THEN
+      MODE_SCALE=-MODE_SCALE
+    *ENDIF
+  *ENDIF
+
+  *GET,AR20,NODE,0,NUM,MIN
+  *DOWHILE,AR20,GT,0
+    *GET,AR21,NODE,AR20,LOC,X
+    *GET,AR22,NODE,AR20,LOC,Z
+    *GET,AR23,NODE,AR20,U,X
+    *GET,AR24,NODE,AR20,U,Z
+    AR25=AR23*MODE_SCALE
+    AR26=AR24*MODE_SCALE
+    AR27=SQRT(AR25*AR25+AR26*AR26)
+    *VWRITE,MODE_INDEX,MODE_FREQUENCY,AR20,AR21,AR22,AR23,AR24,AR25,AR26,AR27
+(F8.0,1X,E24.16,1X,F10.0,1X,7(E24.16,1X))
+    *GET,AR20,NODE,AR20,NXTH
+  *ENDDO
+  *CFCLOS
+
+  MODE_ENERGY_TOTAL=0.0
+  *VFILL,E_MODE_STRAIN(1),RAMP,0.0,0.0
+  *VFILL,E_MODE_ENERGY(1),RAMP,0.0,0.0
+  *CFOPEN,MODE_ENERGY_FILE(1),,,APPEND
+  *DO,AR20,1,NELEM
+    *GET,AR21,ELEM,AR20,NODE,1
+    *GET,AR22,ELEM,AR20,NODE,2
+    *GET,AR23,NODE,AR21,LOC,X
+    *GET,AR24,NODE,AR21,LOC,Z
+    *GET,AR25,NODE,AR22,LOC,X
+    *GET,AR26,NODE,AR22,LOC,Z
+    *GET,AR27,NODE,AR21,U,X
+    *GET,AR28,NODE,AR21,U,Z
+    *GET,AR29,NODE,AR22,U,X
+    *GET,AR30,NODE,AR22,U,Z
+    AR31=SQRT((AR25-AR23)**2+(AR26-AR24)**2)
+    AR32=((AR29-AR27)*(AR25-AR23)+(AR30-AR28)*(AR26-AR24))/AR31
+    AR33=AR32/AR31
+    AR34=E_AREA(AR20)
+    AR35=E_MODULUS(AR20)
+    AR36=0.5*AR34*AR35*AR31*AR33*AR33
+    E_MODE_STRAIN(AR20)=AR33
+    E_MODE_ENERGY(AR20)=AR36
+    MODE_ENERGY_TOTAL=MODE_ENERGY_TOTAL+AR36
+  *ENDDO
+
+  *DO,AR20,1,NELEM
+    AR21=E_MODE_STRAIN(AR20)
+    AR22=E_MODE_ENERGY(AR20)
+    AR23=0.0
+    *IF,MODE_ENERGY_TOTAL,GT,1.0E-30,THEN
+      AR23=AR22/MODE_ENERGY_TOTAL
+    *ENDIF
+    *VWRITE,MODE_INDEX,MODE_FREQUENCY,AR20,AR21,AR22,AR23
+(F8.0,1X,E24.16,1X,F10.0,1X,3(E24.16,1X))
+  *ENDDO
+  *CFCLOS
+*ENDDO
+
+*CFOPEN,MODAL_FLEX_FILE(1)
+*VWRITE
+('node_id x z flex_x flex_z flex_total')
+*GET,AR20,NODE,0,NUM,MIN
+*DOWHILE,AR20,GT,0
+  *GET,AR21,NODE,AR20,LOC,X
+  *GET,AR22,NODE,AR20,LOC,Z
+  AR23=NODE_FLEX_X(AR20)
+  AR24=NODE_FLEX_Z(AR20)
+  AR25=NODE_FLEX_TOTAL(AR20)
+  *VWRITE,AR20,AR21,AR22,AR23,AR24,AR25
+(F10.0,1X,5(E24.16,1X))
+  *GET,AR20,NODE,AR20,NXTH
+*ENDDO
+*CFCLOS
+*END
+
+! ======================================================================
+! DATASET ROOT AND SCHEMA
+! ======================================================================
+/MKDIR,dataset_v2
+MANIFEST_FILE(1)=JOIN('dataset_v2','dataset_manifest','txt')
+SCHEMA_FILE(1)=JOIN('dataset_v2','dataset_schema','txt')
+
+! Fail closed on accidental overwrite.  A resumed run appends new rows.
+/INQUIRE,V2_MANIFEST_EXISTS,EXIST,MANIFEST_FILE(1)
+*IF,START_CASE,EQ,1,THEN
+  *IF,V2_MANIFEST_EXISTS,EQ,1,THEN
+    /COM,ERROR: dataset_v2 manifest already exists; use a new workdir.
+    /EXIT,NOSAVE
+  *ENDIF
+  *CFOPEN,MANIFEST_FILE(1)
+  *VWRITE
+('case_id type type_case group variant ndamage nload nnode nelem nmodes status')
+  *CFCLOS
+*ELSE
+  *IF,V2_MANIFEST_EXISTS,NE,1,THEN
+    /COM,ERROR: cannot resume without an existing dataset_v2 manifest.
+    /EXIT,NOSAVE
+  *ENDIF
+*ENDIF
+
+*CFOPEN,SCHEMA_FILE(1)
+*VWRITE
+('Units: N m kg s.  Coordinates and displacements are in meters.')
+*VWRITE
+('Damage type: 0 healthy, 1 section reduction, 2 modulus reduction.')
+*VWRITE
+('Types: 1 Pratt, 2 Warren, 3 tower, 4 Howe, 5 Fink, 6 inverted Pratt.')
+*VWRITE
+('node_response: node_id x z bc_ux bc_uy bc_uz load_fx load_fz ux uz')
+*VWRITE
+('element_response: element_id node_i node_j length area E ratio type force')
+*VWRITE
+('case_information includes paired geometry group, variant and three seeds.')
+*VWRITE
+('V2 variants: healthy, 3 single, adjacent/nonadjacent double, connected triple.')
+*VWRITE
+('Triple variant 8: odd groups = adjacent pair + remote third; even groups = all remote.')
+*VWRITE
+('Seven section-loss levels: 0.05 0.10 0.15 0.20 0.30 0.40 0.50.')
+*VWRITE
+('Single member IDs rotate through each topology-size bin, with complete-cycle coverage.')
+*VWRITE
+('Loads: 1-3 unique nodes, continuous amplitudes; geometry/load shared within groups.')
+*VWRITE
+('LINK180 axial force sign follows the element I-to-J local x direction.')
+*VWRITE
+('modal_summary: frequency, participation factor, effective/generalized mass.')
+*VWRITE
+('mode_shapes: mass-normalized and deterministic sign/max-normalized UX UZ.')
+*VWRITE
+('element_modal_energy: axial modal strain, energy and within-mode fraction.')
+*VWRITE
+('modal_flexibility: low-mode diagonal flexibility at every graph node.')
+*CFCLOS
+
+! Precompute within-size ordinal for every possible group.  This keeps
+! single-member coverage reproducible even for START_CASE > 1 restarts.
+MAX_GROUPS=CASES_PER_TYPE/VARIANTS_PER_GEOMETRY
+*DIM,V2_SIZE_RANK,ARRAY,MAX_GROUPS,N_STRUCTURE_TYPES
+*DIM,V2_SIZE_COUNTER,ARRAY,4,N_STRUCTURE_TYPES
+*DO,V2_T,1,N_STRUCTURE_TYPES
+  *DO,V2_G,1,MAX_GROUPS
+    RNG_STATE=MOD(RANDOM_SEED+104729*V2_G+1009*V2_T,2147483646)+1
+    *USE,next_rand
+    V2_BIN=NINT(4.0*RANDU+0.5)
+    V2_SIZE_COUNTER(V2_BIN,V2_T)=V2_SIZE_COUNTER(V2_BIN,V2_T)+1
+    V2_SIZE_RANK(V2_G,V2_T)=V2_SIZE_COUNTER(V2_BIN,V2_T)
+  *ENDDO
+*ENDDO
+
+! ======================================================================
+! MAIN CONTROLLER
+! ======================================================================
+*DO,CASE_ID,START_CASE,END_CASE
+
+  ! Choose the topology family and its within-family case number.
+  *IF,STRUCTURE_MODE,EQ,0,THEN
+    STRUCTURE_TYPE=MOD(CASE_ID-1,N_STRUCTURE_TYPES)+1
+    CASE_IN_TYPE=((CASE_ID-1)-MOD(CASE_ID-1,N_STRUCTURE_TYPES))/N_STRUCTURE_TYPES+1
+  *ELSE
+    STRUCTURE_TYPE=STRUCTURE_MODE
+    CASE_IN_TYPE=CASE_ID
+  *ENDIF
+
+  ! Eight cases per geometry group provide one paired healthy/damaged set.
+  DAMAGE_VARIANT=MOD(CASE_IN_TYPE-1,VARIANTS_PER_GEOMETRY)+1
+  GEOMETRY_GROUP_ID=((CASE_IN_TYPE-1)-MOD(CASE_IN_TYPE-1,VARIANTS_PER_GEOMETRY))/VARIANTS_PER_GEOMETRY+1
+  GEOMETRY_SEED=MOD(RANDOM_SEED+104729*GEOMETRY_GROUP_ID+1009*STRUCTURE_TYPE,2147483646)+1
+  DAMAGE_SEED=MOD(RANDOM_SEED+130363*GEOMETRY_GROUP_ID+7919*DAMAGE_VARIANT+1013*STRUCTURE_TYPE,2147483646)+1
+  LOAD_SEED=MOD(RANDOM_SEED+155921*GEOMETRY_GROUP_ID+1019*STRUCTURE_TYPE,2147483646)+1
+  RNG_STATE=GEOMETRY_SEED
+
+  ! Reset per-case arrays.  BC_UY=1 records the pseudo-2D constraint.
+  *VFILL,LOAD_FX(1),RAMP,0.0,0.0
+  *VFILL,LOAD_FZ(1),RAMP,0.0,0.0
+  *VFILL,BC_UX(1),RAMP,0.0,0.0
+  *VFILL,BC_UY(1),RAMP,1.0,0.0
+  *VFILL,BC_UZ(1),RAMP,0.0,0.0
+  *VFILL,LOAD_CAND(1),RAMP,0.0,0.0
+  *VFILL,LOADED_NODES(1),RAMP,0.0,0.0
+  *VFILL,E_AREA(1),RAMP,0.0,0.0
+  *VFILL,E_MODULUS(1),RAMP,0.0,0.0
+  *VFILL,E_DAMAGE(1),RAMP,0.0,0.0
+  *VFILL,E_DAMAGE_TYPE(1),RAMP,0.0,0.0
+  *VFILL,E_NODE_I(1),RAMP,0.0,0.0
+  *VFILL,E_NODE_J(1),RAMP,0.0,0.0
+  *VFILL,DAMAGED_IDS(1),RAMP,0.0,0.0
+  *VFILL,DAMAGED_TYPES(1),RAMP,0.0,0.0
+  *VFILL,DAMAGED_RATIOS(1),RAMP,0.0,0.0
+
+  ! Create case_000001 style directory and all output paths.
+  ! Adding one million forces CHRVAL to use integer F8.0 formatting.
+  ! Removing its first digit leaves a stable six-digit zero-padded ID.
+  CASE_NUM(1)=STRSUB(STRCOMP(CHRVAL(1000000+CASE_ID)),2,6)
+  CASE_NAME(1)=STRCAT('case_',CASE_NUM(1))
+  CASE_PATH(1)=JOIN('dataset_v2',CASE_NAME(1))
+  /MKDIR,CASE_PATH(1)
+  NODE_FILE(1)=JOIN(CASE_PATH(1),'node_response','txt')
+  ELEM_FILE(1)=JOIN(CASE_PATH(1),'element_response','txt')
+  DAMAGE_FILE(1)=JOIN(CASE_PATH(1),'damage_label','txt')
+  LOAD_FILE(1)=JOIN(CASE_PATH(1),'load_information','txt')
+  BC_FILE(1)=JOIN(CASE_PATH(1),'boundary_conditions','txt')
+  CASE_FILE(1)=JOIN(CASE_PATH(1),'case_information','txt')
+  CASE_DB_FILE(1)=JOIN(CASE_PATH(1),CASE_NAME(1))
+  MODAL_FILE(1)=JOIN(CASE_PATH(1),'modal_summary','txt')
+  MODE_SHAPE_FILE(1)=JOIN(CASE_PATH(1),'mode_shapes','txt')
+  MODE_ENERGY_FILE(1)=JOIN(CASE_PATH(1),'element_modal_energy','txt')
+  MODAL_FLEX_FILE(1)=JOIN(CASE_PATH(1),'modal_flexibility','txt')
+
+  ! Remove the preceding finite element model without clearing controller data.
+  /PREP7
+  ALLSEL,ALL
+  *IF,CASE_ID,GT,START_CASE,THEN
+    FDELE,ALL,ALL
+    DDELE,ALL,ALL
+    EDELE,ALL
+    NDELE,ALL
+  *ENDIF
+  CSYS,0
+  TYPE,1
+  MAT,1
+  SECNUM,1
+
+  ! Sample one reproducible geometry shared by all variants in the group.
+  NPAN=0
+  NLEVEL=0
+  PANEL=0.0
+  HEIGHT=0.0
+  SPAN=0.0
+  TOWER_DZ=0.0
+  TOWER_BASE_WIDTH=0.0
+  TOWER_TAPER=0.0
+
+  *IF,STRUCTURE_TYPE,NE,3,THEN
+    *USE,next_rand
+    GEOM_INDEX=NINT(4.0*RANDU+0.5)
+    V2_BIN=GEOM_INDEX
+    *IF,STRUCTURE_TYPE,EQ,5,THEN
+      ! Multiples of four give exact apex and quarter points for Fink fans.
+      NPAN=4*(GEOM_INDEX+1)
+    *ELSE
+      NPAN=2*(GEOM_INDEX+2)
+    *ENDIF
+    *USE,next_rand
+    PANEL=0.80+0.40*RANDU
+    SPAN=NPAN*PANEL
+    *USE,next_rand
+    *IF,STRUCTURE_TYPE,GE,5,THEN
+      HEIGHT=SPAN*(0.15+0.10*RANDU)
+    *ELSE
+      HEIGHT=PANEL*(0.70+0.50*RANDU)
+    *ENDIF
+    *IF,STRUCTURE_TYPE,EQ,1,THEN
+      *USE,build_pratt
+    *ELSEIF,STRUCTURE_TYPE,EQ,2,THEN
+      *USE,build_warren
+    *ELSEIF,STRUCTURE_TYPE,EQ,4,THEN
+      *USE,build_howe
+    *ELSEIF,STRUCTURE_TYPE,EQ,5,THEN
+      *USE,build_fink
+    *ELSE
+      *USE,build_inverted_pratt
+    *ENDIF
+  *ELSE
+    *USE,next_rand
+    NLEVEL=NINT(4.0*RANDU+0.5)+4
+    V2_BIN=NLEVEL-4
+    *USE,next_rand
+    TOWER_DZ=0.80+0.40*RANDU
+    *USE,next_rand
+    TOWER_BASE_WIDTH=2.00+1.00*RANDU
+    *USE,next_rand
+    TOWER_TAPER=0.30+0.30*RANDU
+    HEIGHT=NLEVEL*TOWER_DZ
+    *USE,build_tower
+  *ENDIF
+
+  ! Eight variants: healthy, 3 single, 2 double and 2 triple cases.
+  DAMAGE_CLASS=DAMAGE_VARIANT-1
+  V2_PATTERN=DAMAGE_VARIANT
+  *IF,DAMAGE_VARIANT,EQ,8,THEN
+    *IF,MOD(GEOMETRY_GROUP_ID,2),EQ,1,THEN
+      V2_PATTERN=9
+    *ENDIF
+  *ENDIF
+  *IF,DAMAGE_CLASS,EQ,0,THEN
+    NDAMAGE=0
+  *ELSEIF,DAMAGE_CLASS,LE,3,THEN
+    NDAMAGE=1
+  *ELSEIF,DAMAGE_CLASS,LE,5,THEN
+    NDAMAGE=2
+  *ELSE
+    NDAMAGE=3
+  *ENDIF
+
+  RNG_STATE=DAMAGE_SEED
+  *IF,NDAMAGE,GT,0,THEN
+    *DO,DAMAGE_INDEX,1,NDAMAGE
+      *IF,DAMAGE_INDEX,EQ,1,THEN
+        *IF,NDAMAGE,EQ,1,THEN
+          ! Three sequential single-member slots per size-bin group.
+          ! NELEM-1 is coprime to NELEM, so the cycle visits every member.
+          V2_SINGLE_SEQ=3*(V2_SIZE_RANK(GEOMETRY_GROUP_ID,STRUCTURE_TYPE)-1)+DAMAGE_VARIANT-2
+          V2_OFFSET=MOD(RANDOM_SEED+1009*STRUCTURE_TYPE+97*V2_BIN,NELEM)
+          DAMAGE_ELEMENT=MOD(V2_OFFSET+(NELEM-1)*V2_SINGLE_SEQ,NELEM)+1
+        *ELSE
+          ! Use upper random bits, not RNG_STATE modulo NELEM.
+          *USE,next_rand
+          *USE,next_rand
+          *USE,next_rand
+          DAMAGE_ELEMENT=NINT(RANDU*NELEM+0.5)
+        *ENDIF
+      *ELSE
+        ! Sweep from a random starting ID until an unused member satisfies
+        ! the connected, separated or mixed spatial criterion.
+        DAMAGE_ELEMENT=0
+        *USE,next_rand
+        V2_START=NINT(RANDU*NELEM+0.5)
+        *DO,V2_TRY,1,NELEM
+          V2_CANDIDATE=MOD(V2_START+V2_TRY-2,NELEM)+1
+          V2_VALID=1
+          V2_TOUCH=0
+          *DO,V2_OLD,1,DAMAGE_INDEX-1
+            V2_OLD_ID=DAMAGED_IDS(V2_OLD)
+            *IF,V2_CANDIDATE,EQ,V2_OLD_ID,THEN
+              V2_VALID=0
+            *ENDIF
+            *IF,E_NODE_I(V2_CANDIDATE),EQ,E_NODE_I(V2_OLD_ID),THEN
+              V2_TOUCH=1
+            *ENDIF
+            *IF,E_NODE_I(V2_CANDIDATE),EQ,E_NODE_J(V2_OLD_ID),THEN
+              V2_TOUCH=1
+            *ENDIF
+            *IF,E_NODE_J(V2_CANDIDATE),EQ,E_NODE_I(V2_OLD_ID),THEN
+              V2_TOUCH=1
+            *ENDIF
+            *IF,E_NODE_J(V2_CANDIDATE),EQ,E_NODE_J(V2_OLD_ID),THEN
+              V2_TOUCH=1
+            *ENDIF
+          *ENDDO
+          *IF,V2_PATTERN,EQ,5,THEN
+            *IF,V2_TOUCH,EQ,0,THEN
+              V2_VALID=0
+            *ENDIF
+          *ELSEIF,V2_PATTERN,EQ,7,THEN
+            *IF,V2_TOUCH,EQ,0,THEN
+              V2_VALID=0
+            *ENDIF
+          *ELSEIF,V2_PATTERN,EQ,9,THEN
+            *IF,DAMAGE_INDEX,EQ,2,THEN
+              *IF,V2_TOUCH,EQ,0,THEN
+                V2_VALID=0
+              *ENDIF
+            *ELSE
+              *IF,V2_TOUCH,EQ,1,THEN
+                V2_VALID=0
+              *ENDIF
+            *ENDIF
+          *ELSE
+            *IF,V2_TOUCH,EQ,1,THEN
+              V2_VALID=0
+            *ENDIF
+          *ENDIF
+          *IF,V2_VALID,EQ,1,THEN
+            DAMAGE_ELEMENT=V2_CANDIDATE
+            *EXIT
+          *ENDIF
+        *ENDDO
+        *IF,DAMAGE_ELEMENT,EQ,0,THEN
+          /COM,ERROR: no valid v2 multi-damage member was found.
+          /EXIT,NOSAVE
+        *ENDIF
+      *ENDIF
+      *IF,DAMAGE_MODEL_MODE,EQ,1,THEN
+        DAMAGE_TYPE=1
+      *ELSEIF,DAMAGE_MODEL_MODE,EQ,2,THEN
+        DAMAGE_TYPE=2
+      *ELSE
+        DAMAGE_TYPE=MOD(DAMAGE_INDEX+GEOMETRY_GROUP_ID,2)+1
+      *ENDIF
+
+      *IF,DAMAGE_TYPE,EQ,1,THEN
+        DAMAGE_LEVEL_INDEX=MOD(GEOMETRY_GROUP_ID+3*DAMAGE_VARIANT+2*DAMAGE_INDEX+11*STRUCTURE_TYPE,7)+1
+        DAMAGE_RATIO=SEC_DAMAGE_LEVELS(DAMAGE_LEVEL_INDEX)
+        DAMAGE_PROPERTY_ID=DAMAGE_LEVEL_INDEX+1
+        *USE,apply_section_damage,DAMAGE_ELEMENT,DAMAGE_RATIO,DAMAGE_PROPERTY_ID
+      *ELSE
+        DAMAGE_LEVEL_INDEX=MOD(GEOMETRY_GROUP_ID+3*DAMAGE_VARIANT+2*DAMAGE_INDEX+11*STRUCTURE_TYPE,3)+1
+        DAMAGE_RATIO=MOD_DAMAGE_LEVELS(DAMAGE_LEVEL_INDEX)
+        DAMAGE_PROPERTY_ID=DAMAGE_LEVEL_INDEX+1
+        *USE,apply_stiffness_damage,DAMAGE_ELEMENT,DAMAGE_RATIO,DAMAGE_PROPERTY_ID
+      *ENDIF
+      DAMAGED_IDS(DAMAGE_INDEX)=DAMAGE_ELEMENT
+      DAMAGED_TYPES(DAMAGE_INDEX)=DAMAGE_TYPE
+      DAMAGED_RATIOS(DAMAGE_INDEX)=DAMAGE_RATIO
+    *ENDDO
+  *ENDIF
+
+  *USE,apply_boundary
+  RNG_STATE=LOAD_SEED
+  *USE,apply_node_load
+  ALLSEL,ALL
+  FINISH
+
+  ! Archive this exact finite element model and its current load step.
+  ! Later use RESUME,'dataset_v2/case_xxxxxx/case_xxxxxx','db' in MAPDL.
+  *IF,SAVE_CASE_DB,EQ,1,THEN
+    SAVE,CASE_DB_FILE(1),DB,,MODEL
+  *ENDIF
+
+  ! Linear-elastic static solution.  Only the final nodal and element
+  ! result sets are retained because text exports are the dataset product.
+  /SOLU
+  ANTYPE,STATIC,NEW
+  NLGEOM,OFF
+  EQSLV,SPARSE
+  NSUBST,1,1,1
+  OUTRES,ERASE
+  OUTRES,ALL,NONE
+  OUTRES,NSOL,LAST
+  OUTRES,ESOL,LAST
+  SOLVE
+  FINISH
+
+  /POST1
+  SET,LAST
+  ALLSEL,ALL
+  *USE,export_node_response
+  *USE,export_element_response
+  *USE,export_case_metadata
+  FINISH
+
+  ! Undamped modal analysis for global and local vibration indicators.
+  ACTUAL_NMODES=0
+  *IF,RUN_MODAL,EQ,1,THEN
+    /SOLU
+    ANTYPE,MODAL,NEW
+    PSTRES,OFF
+    LUMPM,OFF
+    MODOPT,LANB,NMODES,,,,OFF
+    MXPAND,NMODES,,,YES
+    SOLVE
+    FINISH
+
+    /POST1
+    ALLSEL,ALL
+    *USE,export_modal_response
+    FINISH
+    ACTUAL_NMODES=NMODES
+  *ENDIF
+
+  ! A manifest row is appended only after all requested exports complete.
+  *CFOPEN,MANIFEST_FILE(1),,,APPEND
+  *VWRITE,CASE_ID,STRUCTURE_TYPE,CASE_IN_TYPE,GEOMETRY_GROUP_ID,DAMAGE_VARIANT,NDAMAGE,NLOAD,NNODE,NELEM,ACTUAL_NMODES,1
+(11(F12.0,1X))
+  *CFCLOS
+
+*ENDDO
+
+FINISH
+/COM,============================================================
+/COM,Dataset generation completed. See dataset_v2/dataset_manifest.txt
+/COM,============================================================
+/EOF

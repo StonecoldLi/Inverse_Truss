@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truss-damage-inverse"
+version = "0.1.0"
+description = "Graph-based forward surrogate and inverse damage localization for 2D ANSYS trusses"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<2",
+  "torch>=2.2",
+  "torch-geometric>=2.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+truss-audit = "truss_inverse.cli.audit_data:main"
+truss-make-splits = "truss_inverse.cli.make_splits:main"
+truss-train = "truss_inverse.cli.train:main"
+truss-invert = "truss_inverse.cli.invert:main"
+truss-predict = "truss_inverse.cli.predict:main"
+truss-evaluate = "truss_inverse.cli.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

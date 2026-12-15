@@ -1,0 +1,2440 @@
+{
+  "schema_version": "p1-a3b-mst-neutral-2",
+  "case_id": "02_l_saddle",
+  "units": {
+    "length": "m",
+    "force": "N",
+    "stress": "Pa",
+    "mass": "kg",
+    "temperature_difference": "K"
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "positive_z": "up"
+  },
+  "static_self_weight": {
+    "effective_acceleration_m_s2": 12.74,
+    "source": "paired_APDL_ACEL",
+    "mst_setting_status": "no_separate_settings_record_in_input",
+    "use": "static_SW_only"
+  },
+  "mother_geometry_id": "896dedfdb5348b60a90f944a000fa1bc7c3bc81575539ab2dec07567ce3b764e",
+  "load_basis_id": "cab0bcd7341f64bdff4c37293382958d105f325e15e86262e7e47322c611c700",
+  "split_role": "unassigned",
+  "model": {
+    "family": "l_saddle",
+    "node_dofs": [
+      "UX",
+      "UY",
+      "UZ"
+    ],
+    "nodes": [
+      {
+        "id": 1,
+        "xyz_m": [
+          0.0,
+          0.0,
+          -1.458
+        ]
+      },
+      {
+        "id": 2,
+        "xyz_m": [
+          0.3375,
+          2.25,
+          -0.729
+        ]
+      },
+      {
+        "id": 3,
+        "xyz_m": [
+          0.675,
+          4.5,
+          0.0
+        ]
+      },
+      {
+        "id": 4,
+        "xyz_m": [
+          1.0125,
+          6.75,
+          0.729
+        ]
+      },
+      {
+        "id": 5,
+        "xyz_m": [
+          1.35,
+          9.0,
+          1.458
+        ]
+      },
+      {
+        "id": 6,
+        "xyz_m": [
+          2.7,
+          0.0,
+          -0.729
+        ]
+      },
+      {
+        "id": 7,
+        "xyz_m": [
+          3.0375,
+          2.25,
+          -0.3645
+        ]
+      },
+      {
+        "id": 8,
+        "xyz_m": [
+          3.375,
+          4.5,
+          0.0
+        ]
+      },
+      {
+        "id": 9,
+        "xyz_m": [
+          3.7125,
+          6.75,
+          0.3645
+        ]
+      },
+      {
+        "id": 10,
+        "xyz_m": [
+          4.05,
+          9.0,
+          0.729
+        ]
+      },
+      {
+        "id": 11,
+        "xyz_m": [
+          5.4,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": 12,
+        "xyz_m": [
+          5.7375,
+          2.25,
+          0.0
+        ]
+      },
+      {
+        "id": 13,
+        "xyz_m": [
+          6.075,
+          4.5,
+          -0.0
+        ]
+      },
+      {
+        "id": 14,
+        "xyz_m": [
+          6.4125,
+          6.75,
+          -0.0
+        ]
+      },
+      {
+        "id": 15,
+        "xyz_m": [
+          6.75,
+          9.0,
+          -0.0
+        ]
+      },
+      {
+        "id": 16,
+        "xyz_m": [
+          8.1,
+          0.0,
+          0.729
+        ]
+      },
+      {
+        "id": 17,
+        "xyz_m": [
+          8.4375,
+          2.25,
+          0.3645
+        ]
+      },
+      {
+        "id": 18,
+        "xyz_m": [
+          8.775,
+          4.5,
+          -0.0
+        ]
+      },
+      {
+        "id": 19,
+        "xyz_m": [
+          9.1125,
+          6.75,
+          -0.3645
+        ]
+      },
+      {
+        "id": 20,
+        "xyz_m": [
+          10.8,
+          0.0,
+          1.458
+        ]
+      },
+      {
+        "id": 21,
+        "xyz_m": [
+          11.1375,
+          2.25,
+          0.729
+        ]
+      },
+      {
+        "id": 22,
+        "xyz_m": [
+          11.475,
+          4.5,
+          -0.0
+        ]
+      },
+      {
+        "id": 23,
+        "xyz_m": [
+          11.8125,
+          6.75,
+          -0.729
+        ]
+      },
+      {
+        "id": 24,
+        "xyz_m": [
+          1.51875,
+          1.125,
+          -2.070125
+        ]
+      },
+      {
+        "id": 25,
+        "xyz_m": [
+          1.85625,
+          3.375,
+          -1.523375
+        ]
+      },
+      {
+        "id": 26,
+        "xyz_m": [
+          2.19375,
+          5.625,
+          -0.976625
+        ]
+      },
+      {
+        "id": 27,
+        "xyz_m": [
+          2.53125,
+          7.875,
+          -0.429875
+        ]
+      },
+      {
+        "id": 28,
+        "xyz_m": [
+          4.21875,
+          1.125,
+          -1.523375
+        ]
+      },
+      {
+        "id": 29,
+        "xyz_m": [
+          4.55625,
+          3.375,
+          -1.341125
+        ]
+      },
+      {
+        "id": 30,
+        "xyz_m": [
+          4.89375,
+          5.625,
+          -1.158875
+        ]
+      },
+      {
+        "id": 31,
+        "xyz_m": [
+          5.23125,
+          7.875,
+          -0.976625
+        ]
+      },
+      {
+        "id": 32,
+        "xyz_m": [
+          6.91875,
+          1.125,
+          -0.976625
+        ]
+      },
+      {
+        "id": 33,
+        "xyz_m": [
+          7.25625,
+          3.375,
+          -1.158875
+        ]
+      },
+      {
+        "id": 34,
+        "xyz_m": [
+          7.59375,
+          5.625,
+          -1.341125
+        ]
+      },
+      {
+        "id": 35,
+        "xyz_m": [
+          9.61875,
+          1.125,
+          -0.429875
+        ]
+      },
+      {
+        "id": 36,
+        "xyz_m": [
+          9.95625,
+          3.375,
+          -0.976625
+        ]
+      },
+      {
+        "id": 37,
+        "xyz_m": [
+          10.29375,
+          5.625,
+          -1.523375
+        ]
+      }
+    ],
+    "members": [
+      {
+        "id": 1,
+        "endpoints": [
+          1,
+          6
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 2,
+        "endpoints": [
+          1,
+          24
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 3,
+        "endpoints": [
+          6,
+          7
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 4,
+        "endpoints": [
+          6,
+          24
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 5,
+        "endpoints": [
+          2,
+          7
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 6,
+        "endpoints": [
+          7,
+          24
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 7,
+        "endpoints": [
+          1,
+          2
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 8,
+        "endpoints": [
+          2,
+          24
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 9,
+        "endpoints": [
+          24,
+          28
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 10,
+        "endpoints": [
+          24,
+          25
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 11,
+        "endpoints": [
+          2,
+          25
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 12,
+        "endpoints": [
+          7,
+          8
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 13,
+        "endpoints": [
+          7,
+          25
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 14,
+        "endpoints": [
+          3,
+          8
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 15,
+        "endpoints": [
+          8,
+          25
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 16,
+        "endpoints": [
+          2,
+          3
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 17,
+        "endpoints": [
+          3,
+          25
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 18,
+        "endpoints": [
+          25,
+          29
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 19,
+        "endpoints": [
+          25,
+          26
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 20,
+        "endpoints": [
+          3,
+          26
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 21,
+        "endpoints": [
+          8,
+          9
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 22,
+        "endpoints": [
+          8,
+          26
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 23,
+        "endpoints": [
+          4,
+          9
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 24,
+        "endpoints": [
+          9,
+          26
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 25,
+        "endpoints": [
+          3,
+          4
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 26,
+        "endpoints": [
+          4,
+          26
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 27,
+        "endpoints": [
+          26,
+          30
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 28,
+        "endpoints": [
+          26,
+          27
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 29,
+        "endpoints": [
+          4,
+          27
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 30,
+        "endpoints": [
+          9,
+          10
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 31,
+        "endpoints": [
+          9,
+          27
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 32,
+        "endpoints": [
+          5,
+          10
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 33,
+        "endpoints": [
+          10,
+          27
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 34,
+        "endpoints": [
+          4,
+          5
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 35,
+        "endpoints": [
+          5,
+          27
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 36,
+        "endpoints": [
+          27,
+          31
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 37,
+        "endpoints": [
+          6,
+          11
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 38,
+        "endpoints": [
+          6,
+          28
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 39,
+        "endpoints": [
+          11,
+          12
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 40,
+        "endpoints": [
+          11,
+          28
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 41,
+        "endpoints": [
+          7,
+          12
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 42,
+        "endpoints": [
+          12,
+          28
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 43,
+        "endpoints": [
+          7,
+          28
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 44,
+        "endpoints": [
+          28,
+          32
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 45,
+        "endpoints": [
+          28,
+          29
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 46,
+        "endpoints": [
+          7,
+          29
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 47,
+        "endpoints": [
+          12,
+          13
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 48,
+        "endpoints": [
+          12,
+          29
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 49,
+        "endpoints": [
+          8,
+          13
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 50,
+        "endpoints": [
+          13,
+          29
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 51,
+        "endpoints": [
+          8,
+          29
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 52,
+        "endpoints": [
+          29,
+          33
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 53,
+        "endpoints": [
+          29,
+          30
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 54,
+        "endpoints": [
+          8,
+          30
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 55,
+        "endpoints": [
+          13,
+          14
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 56,
+        "endpoints": [
+          13,
+          30
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 57,
+        "endpoints": [
+          9,
+          14
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 58,
+        "endpoints": [
+          14,
+          30
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 59,
+        "endpoints": [
+          9,
+          30
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 60,
+        "endpoints": [
+          30,
+          34
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 61,
+        "endpoints": [
+          30,
+          31
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 62,
+        "endpoints": [
+          9,
+          31
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 63,
+        "endpoints": [
+          14,
+          15
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 64,
+        "endpoints": [
+          14,
+          31
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 65,
+        "endpoints": [
+          10,
+          15
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 66,
+        "endpoints": [
+          15,
+          31
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 67,
+        "endpoints": [
+          10,
+          31
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 68,
+        "endpoints": [
+          11,
+          16
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 69,
+        "endpoints": [
+          11,
+          32
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 70,
+        "endpoints": [
+          16,
+          17
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 71,
+        "endpoints": [
+          16,
+          32
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 72,
+        "endpoints": [
+          12,
+          17
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 73,
+        "endpoints": [
+          17,
+          32
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 74,
+        "endpoints": [
+          12,
+          32
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 75,
+        "endpoints": [
+          32,
+          35
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 76,
+        "endpoints": [
+          32,
+          33
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 77,
+        "endpoints": [
+          12,
+          33
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 78,
+        "endpoints": [
+          17,
+          18
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 79,
+        "endpoints": [
+          17,
+          33
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 80,
+        "endpoints": [
+          13,
+          18
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 81,
+        "endpoints": [
+          18,
+          33
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 82,
+        "endpoints": [
+          13,
+          33
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 83,
+        "endpoints": [
+          33,
+          36
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 84,
+        "endpoints": [
+          33,
+          34
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 85,
+        "endpoints": [
+          13,
+          34
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 86,
+        "endpoints": [
+          18,
+          19
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 87,
+        "endpoints": [
+          18,
+          34
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 88,
+        "endpoints": [
+          14,
+          19
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 89,
+        "endpoints": [
+          19,
+          34
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 90,
+        "endpoints": [
+          14,
+          34
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 91,
+        "endpoints": [
+          34,
+          37
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 92,
+        "endpoints": [
+          16,
+          20
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 93,
+        "endpoints": [
+          16,
+          35
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 94,
+        "endpoints": [
+          20,
+          21
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 95,
+        "endpoints": [
+          20,
+          35
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 96,
+        "endpoints": [
+          17,
+          21
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 97,
+        "endpoints": [
+          21,
+          35
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 98,
+        "endpoints": [
+          17,
+          35
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 99,
+        "endpoints": [
+          35,
+          36
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 100,
+        "endpoints": [
+          17,
+          36
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 101,
+        "endpoints": [
+          21,
+          22
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 102,
+        "endpoints": [
+          21,
+          36
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 103,
+        "endpoints": [
+          18,
+          22
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 104,
+        "endpoints": [
+          22,
+          36
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 105,
+        "endpoints": [
+          18,
+          36
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 106,
+        "endpoints": [
+          36,
+          37
+        ],
+        "nominal_area": 0.001382300767579509,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_1"
+      },
+      {
+        "id": 107,
+        "endpoints": [
+          18,
+          37
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 108,
+        "endpoints": [
+          22,
+          23
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 109,
+        "endpoints": [
+          22,
+          37
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 110,
+        "endpoints": [
+          19,
+          23
+        ],
+        "nominal_area": 0.0021205750411731105,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_2"
+      },
+      {
+        "id": 111,
+        "endpoints": [
+          23,
+          37
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      },
+      {
+        "id": 112,
+        "endpoints": [
+          19,
+          37
+        ],
+        "nominal_area": 0.0010681415022205296,
+        "nominal_modulus": 206000000000.0,
+        "density": 7849.999999999999,
+        "poisson": 0.3,
+        "role": "MST_circular_tube_3"
+      }
+    ],
+    "restraints": [
+      {
+        "node": 24,
+        "dof": "UX"
+      },
+      {
+        "node": 24,
+        "dof": "UY"
+      },
+      {
+        "node": 24,
+        "dof": "UZ"
+      },
+      {
+        "node": 27,
+        "dof": "UZ"
+      },
+      {
+        "node": 35,
+        "dof": "UY"
+      },
+      {
+        "node": 35,
+        "dof": "UZ"
+      },
+      {
+        "node": 37,
+        "dof": "UZ"
+      }
+    ]
+  },
+  "physics": {
+    "basis": [
+      {
+        "id": "SW",
+        "includes_self_weight": true,
+        "loads": [
+          {
+            "node": 1,
+            "dof": "UZ",
+            "force_n": -656.0054280711415
+          },
+          {
+            "node": 2,
+            "dof": "UZ",
+            "force_n": -1017.8729854472153
+          },
+          {
+            "node": 3,
+            "dof": "UZ",
+            "force_n": -1025.8217884943324
+          },
+          {
+            "node": 4,
+            "dof": "UZ",
+            "force_n": -1040.0486530363273
+          },
+          {
+            "node": 5,
+            "dof": "UZ",
+            "force_n": -683.1556565784077
+          },
+          {
+            "node": 6,
+            "dof": "UZ",
+            "force_n": -1059.7410912873022
+          },
+          {
+            "node": 7,
+            "dof": "UZ",
+            "force_n": -1529.8279932299067
+          },
+          {
+            "node": 8,
+            "dof": "UZ",
+            "force_n": -1523.688496662451
+          },
+          {
+            "node": 9,
+            "dof": "UZ",
+            "force_n": -1530.1527843753672
+          },
+          {
+            "node": 10,
+            "dof": "UZ",
+            "force_n": -1081.9167588764142
+          },
+          {
+            "node": 11,
+            "dof": "UZ",
+            "force_n": -1067.210579302341
+          },
+          {
+            "node": 12,
+            "dof": "UZ",
+            "force_n": -1522.7298665982946
+          },
+          {
+            "node": 13,
+            "dof": "UZ",
+            "force_n": -1516.4358248388128
+          },
+          {
+            "node": 14,
+            "dof": "UZ",
+            "force_n": -1393.070964729682
+          },
+          {
+            "node": 15,
+            "dof": "UZ",
+            "force_n": -651.4417711454282
+          },
+          {
+            "node": 16,
+            "dof": "UZ",
+            "force_n": -1081.9167588764142
+          },
+          {
+            "node": 17,
+            "dof": "UZ",
+            "force_n": -1530.1527843753672
+          },
+          {
+            "node": 18,
+            "dof": "UZ",
+            "force_n": -1523.6884966624507
+          },
+          {
+            "node": 19,
+            "dof": "UZ",
+            "force_n": -1042.6404948390623
+          },
+          {
+            "node": 20,
+            "dof": "UZ",
+            "force_n": -683.1556565784078
+          },
+          {
+            "node": 21,
+            "dof": "UZ",
+            "force_n": -1040.048653036327
+          },
+          {
+            "node": 22,
+            "dof": "UZ",
+            "force_n": -1025.8217884943324
+          },
+          {
+            "node": 23,
+            "dof": "UZ",
+            "force_n": -651.7419545481473
+          },
+          {
+            "node": 24,
+            "dof": "UZ",
+            "force_n": -819.8346980619667
+          },
+          {
+            "node": 25,
+            "dof": "UZ",
+            "force_n": -975.7850227413254
+          },
+          {
+            "node": 26,
+            "dof": "UZ",
+            "force_n": -975.55296262577
+          },
+          {
+            "node": 27,
+            "dof": "UZ",
+            "force_n": -819.1595593504939
+          },
+          {
+            "node": 28,
+            "dof": "UZ",
+            "force_n": -1003.850356733106
+          },
+          {
+            "node": 29,
+            "dof": "UZ",
+            "force_n": -1152.6381371290151
+          },
+          {
+            "node": 30,
+            "dof": "UZ",
+            "force_n": -1152.5584311108375
+          },
+          {
+            "node": 31,
+            "dof": "UZ",
+            "force_n": -813.2028959591951
+          },
+          {
+            "node": 32,
+            "dof": "UZ",
+            "force_n": -1003.6182966175508
+          },
+          {
+            "node": 33,
+            "dof": "UZ",
+            "force_n": -1152.5584311108375
+          },
+          {
+            "node": 34,
+            "dof": "UZ",
+            "force_n": -994.8716643408609
+          },
+          {
+            "node": 35,
+            "dof": "UZ",
+            "force_n": -819.1595593504939
+          },
+          {
+            "node": 36,
+            "dof": "UZ",
+            "force_n": -975.5529626257701
+          },
+          {
+            "node": 37,
+            "dof": "UZ",
+            "force_n": -814.0450906526039
+          }
+        ]
+      },
+      {
+        "id": "G_roof",
+        "includes_self_weight": false,
+        "loads": [
+          {
+            "node": 1,
+            "dof": "UZ",
+            "force_n": -880.875
+          },
+          {
+            "node": 2,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 3,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 4,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 5,
+            "dof": "UZ",
+            "force_n": -880.875
+          },
+          {
+            "node": 6,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 7,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 8,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 9,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 10,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 11,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 12,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 13,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 14,
+            "dof": "UZ",
+            "force_n": -2642.625
+          },
+          {
+            "node": 15,
+            "dof": "UZ",
+            "force_n": -880.875
+          },
+          {
+            "node": 16,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 17,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 18,
+            "dof": "UZ",
+            "force_n": -3523.5
+          },
+          {
+            "node": 19,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 20,
+            "dof": "UZ",
+            "force_n": -880.875
+          },
+          {
+            "node": 21,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 22,
+            "dof": "UZ",
+            "force_n": -1761.75
+          },
+          {
+            "node": 23,
+            "dof": "UZ",
+            "force_n": -880.875
+          }
+        ]
+      },
+      {
+        "id": "Q1",
+        "includes_self_weight": false,
+        "loads": [
+          {
+            "node": 1,
+            "dof": "UZ",
+            "force_n": -1093.5
+          },
+          {
+            "node": 2,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 3,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 4,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 5,
+            "dof": "UZ",
+            "force_n": -1093.5
+          },
+          {
+            "node": 6,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 7,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 8,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 9,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 10,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 11,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 12,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 13,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 14,
+            "dof": "UZ",
+            "force_n": -3280.5
+          },
+          {
+            "node": 15,
+            "dof": "UZ",
+            "force_n": -1093.5
+          },
+          {
+            "node": 16,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 17,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 18,
+            "dof": "UZ",
+            "force_n": -4374.0
+          },
+          {
+            "node": 19,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 20,
+            "dof": "UZ",
+            "force_n": -1093.5
+          },
+          {
+            "node": 21,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 22,
+            "dof": "UZ",
+            "force_n": -2187.0
+          },
+          {
+            "node": 23,
+            "dof": "UZ",
+            "force_n": -1093.5
+          }
+        ]
+      },
+      {
+        "id": "W1",
+        "includes_self_weight": false,
+        "loads": [
+          {
+            "node": 1,
+            "dof": "UX",
+            "force_n": -197.4375
+          },
+          {
+            "node": 1,
+            "dof": "UZ",
+            "force_n": 1336.5
+          },
+          {
+            "node": 2,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 2,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 3,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 3,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 4,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 4,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 5,
+            "dof": "UX",
+            "force_n": -197.4375
+          },
+          {
+            "node": 5,
+            "dof": "UZ",
+            "force_n": 1336.5
+          },
+          {
+            "node": 6,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 6,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 7,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 7,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 8,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 8,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 9,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 9,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 10,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 10,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 11,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 11,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 12,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 12,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 13,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 13,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 14,
+            "dof": "UX",
+            "force_n": -592.3125
+          },
+          {
+            "node": 14,
+            "dof": "UZ",
+            "force_n": 4009.5
+          },
+          {
+            "node": 15,
+            "dof": "UX",
+            "force_n": -197.4375
+          },
+          {
+            "node": 15,
+            "dof": "UZ",
+            "force_n": 1336.5
+          },
+          {
+            "node": 16,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 16,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 17,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 17,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 18,
+            "dof": "UX",
+            "force_n": -789.75
+          },
+          {
+            "node": 18,
+            "dof": "UZ",
+            "force_n": 5346.0
+          },
+          {
+            "node": 19,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 19,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 20,
+            "dof": "UX",
+            "force_n": -197.4375
+          },
+          {
+            "node": 20,
+            "dof": "UZ",
+            "force_n": 1336.5
+          },
+          {
+            "node": 21,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 21,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 22,
+            "dof": "UX",
+            "force_n": -394.875
+          },
+          {
+            "node": 22,
+            "dof": "UZ",
+            "force_n": 2673.0
+          },
+          {
+            "node": 23,
+            "dof": "UX",
+            "force_n": -197.4375
+          },
+          {
+            "node": 23,
+            "dof": "UZ",
+            "force_n": 1336.5
+          }
+        ]
+      }
+    ],
+    "combinations": [
+      {
+        "id": "C1",
+        "coefficients": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "C2",
+        "coefficients": [
+          1.2,
+          1.2,
+          1.4,
+          0.0
+        ]
+      },
+      {
+        "id": "C3",
+        "coefficients": [
+          1.0,
+          1.0,
+          0.5,
+          1.4
+        ]
+      },
+      {
+        "id": "C4",
+        "coefficients": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "self_weight_mode": "explicit_nodal_in_SW_only_no_solver_gravity"
+  },
+  "state": {
+    "members": [],
+    "damage_count": 0,
+    "damage_mechanism": [],
+    "state_space": "member_axial_loss"
+  },
+  "capability_profile": {
+    "damage_mechanism": [
+      "axial_area_loss",
+      "axial_modulus_loss"
+    ],
+    "quality_level": "probe_only"
+  },
+  "provenance": {
+    "geometry_and_nodal_loads": "input.log",
+    "material": "model.log /AREAINFO1/",
+    "combinations": "../load_combinations.txt verified against model.log case titles",
+    "source_coordinate_orientation": "MST left-handed Z-down; normalized by (X, Y, -Z)",
+    "basis_mst_results": "model.grd IEEE-754 binary32, cross-checked against text",
+    "combination_high_precision": "linear reconstruction from MST GRD basis",
+    "combination_direct_mst": "model.log plus support-reaction envelope"
+  }
+}

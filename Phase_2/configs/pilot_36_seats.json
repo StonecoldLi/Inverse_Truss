@@ -1,0 +1,272 @@
+{
+  "version": "P2-PILOT-V1.2",
+  "contract": "unified-spatial-v1",
+  "source": "Phase_2/03_task_spec_pilot_v1.2_final.md",
+  "source_sha256": "746E223E68E060E74ED209A3533FD68B7F1F19DC6656D8420E3013BFDB950E70",
+  "template_version": "pilot_grid_v1.2",
+  "purpose": "dev_pilot",
+  "generation_order": [
+    "seat_00",
+    "seat_01",
+    "seat_02",
+    "seat_03",
+    "seat_04",
+    "seat_05",
+    "seat_06",
+    "seat_07",
+    "seat_08",
+    "seat_09",
+    "seat_10",
+    "seat_11",
+    "seat_12",
+    "seat_13",
+    "seat_14",
+    "seat_15",
+    "seat_16",
+    "seat_17",
+    "seat_18",
+    "seat_19",
+    "seat_20",
+    "seat_21",
+    "seat_22",
+    "seat_23",
+    "seat_24",
+    "seat_25",
+    "seat_26",
+    "seat_27",
+    "seat_28",
+    "seat_29",
+    "seat_30",
+    "seat_31",
+    "seat_32",
+    "seat_33",
+    "seat_34",
+    "seat_35"
+  ],
+  "seed": {
+    "entropy": 20261213,
+    "algorithm": "PCG64",
+    "spawn_key": [
+      22,
+      1,
+      "index",
+      "k"
+    ],
+    "spectral_key": [
+      22,
+      9,
+      "index",
+      1
+    ],
+    "draw": "first uniform [0,1)",
+    "k_min": 1,
+    "k_max": 20
+  },
+  "spacing_m": {
+    "offset": 2.6,
+    "multiplier": 0.6,
+    "formula": "a=2.6+0.6U",
+    "x_equals_y": true
+  },
+  "supports": {
+    "F1": {
+      "corners": "XYZ",
+      "other_perimeter": "",
+      "interior": ""
+    },
+    "C1": {
+      "j_min_max": "YZ",
+      "extra_at_0_0": "X"
+    },
+    "C2": {
+      "corners": "XYZ",
+      "other_perimeter": "Z",
+      "interior": ""
+    }
+  },
+  "scale_grid": {
+    "S1": {
+      "members_inclusive": [
+        150,
+        500
+      ],
+      "regular": [
+        7,
+        6
+      ],
+      "aspect": [
+        9,
+        5
+      ],
+      "thickness": [
+        8,
+        6
+      ],
+      "boundary": [
+        10,
+        5
+      ]
+    },
+    "S2": {
+      "members_inclusive": [
+        501,
+        1000
+      ],
+      "regular": [
+        10,
+        9
+      ],
+      "aspect": [
+        13,
+        7
+      ],
+      "thickness": [
+        11,
+        9
+      ],
+      "boundary": [
+        12,
+        10
+      ]
+    },
+    "S3": {
+      "members_inclusive": [
+        1001,
+        2000
+      ],
+      "regular": [
+        15,
+        12
+      ],
+      "aspect": [
+        19,
+        10
+      ],
+      "thickness": [
+        16,
+        12
+      ],
+      "boundary": [
+        16,
+        14
+      ]
+    },
+    "S4": {
+      "members_inclusive": [
+        2001,
+        3000
+      ],
+      "regular": [
+        20,
+        16
+      ],
+      "aspect": [
+        24,
+        13
+      ],
+      "thickness": [
+        19,
+        17
+      ],
+      "boundary": [
+        21,
+        17
+      ]
+    },
+    "S5": {
+      "members_inclusive": [
+        3001,
+        5000
+      ],
+      "regular": [
+        24,
+        19
+      ],
+      "aspect": [
+        30,
+        16
+      ],
+      "thickness": [
+        24,
+        20
+      ],
+      "boundary": [
+        25,
+        20
+      ]
+    }
+  },
+  "roles": {
+    "T": "pilot_fit",
+    "V": "pilot_val",
+    "B": "pilot_boundary_diag",
+    "R": "pilot_scale_resource_diag"
+  },
+  "rules": {
+    "order": "ascending seat index, ascending attempt, stop at first eligible",
+    "max_attempts_per_seat": 20,
+    "max_attempts_per_pass": 720,
+    "redraw_changes_only": [
+      "a"
+    ],
+    "deterministic_failure": "stop on dimensionless failure or repeated template defect",
+    "accepted_groups": 36,
+    "mixed_roles": false,
+    "blind_eligible": false,
+    "formal_training_eligible": false,
+    "star_scope": "manual geometry review, later D health audit only",
+    "B": "Ly=n a",
+    "D": "hypot(m a,n a)",
+    "curvature": "R=L^2/(8f)+f/2",
+    "offset": "vertical h at lower plan position",
+    "member_order": [
+      "upper_chord",
+      "lower_chord",
+      "web"
+    ],
+    "coordinate_relative_max": 1e-9,
+    "min_angle_deg": 30,
+    "equality_band_deg": 1e-9,
+    "preferred_angle_deg": 45,
+    "min_normal_depth_m_strict": 0.001,
+    "nonshared_tube_extra_m_strict": 0.001
+  },
+  "seats": [
+    {"index":0,"seat_id":"seat_00","family":"F1","coarse":"small","category":"regular","scale":"S1","m":7,"n":6,"role":"T","use":"pilot_fit","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.06,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":1,"seat_id":"seat_01","family":"F1","coarse":"small","category":"aspect","scale":"S1","m":9,"n":5,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.06,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":2,"seat_id":"seat_02","family":"F1","coarse":"small","category":"thickness","scale":"S1","m":8,"n":6,"role":"V","use":"pilot_val","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.075,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":3,"seat_id":"seat_03","family":"F1","coarse":"small","category":"boundary","scale":"S1","m":10,"n":5,"role":"B","use":"pilot_boundary_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"B","h_ratio":0.1,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":4,"seat_id":"seat_04","family":"F1","coarse":"medium","category":"regular","scale":"S2","m":10,"n":9,"role":"V","use":"pilot_val","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.06,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":5,"seat_id":"seat_05","family":"F1","coarse":"medium","category":"aspect","scale":"S2","m":13,"n":7,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.06,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":6,"seat_id":"seat_06","family":"F1","coarse":"medium","category":"thickness","scale":"S3","m":16,"n":12,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.075,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":7,"seat_id":"seat_07","family":"F1","coarse":"medium","category":"boundary","scale":"S3","m":16,"n":14,"role":"B","use":"pilot_boundary_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"a","h_ratio":1.75,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":8,"seat_id":"seat_08","family":"F1","coarse":"large","category":"regular","scale":"S5","m":24,"n":19,"role":"R","use":"pilot_scale_resource_diag","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.06,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":9,"seat_id":"seat_09","family":"F1","coarse":"large","category":"aspect","scale":"S5","m":30,"n":16,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.06,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":10,"seat_id":"seat_10","family":"F1","coarse":"large","category":"thickness","scale":"S4","m":19,"n":17,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.075,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":11,"seat_id":"seat_11","family":"F1","coarse":"large","category":"boundary","scale":"S4","m":21,"n":17,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"a","h_ratio":1.75,"f_reference":null,"f_ratio":0,"support_prototype":"F1"},
+    {"index":12,"seat_id":"seat_12","family":"C1","coarse":"small","category":"regular","scale":"S1","m":7,"n":6,"role":"V","use":"pilot_val","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":13,"seat_id":"seat_13","family":"C1","coarse":"small","category":"aspect","scale":"S1","m":9,"n":5,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":14,"seat_id":"seat_14","family":"C1","coarse":"small","category":"thickness","scale":"S1","m":8,"n":6,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.04,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":15,"seat_id":"seat_15","family":"C1","coarse":"small","category":"boundary","scale":"S1","m":10,"n":5,"role":"B","use":"pilot_boundary_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.205,"support_prototype":"C1"},
+    {"index":16,"seat_id":"seat_16","family":"C1","coarse":"medium","category":"regular","scale":"S3","m":15,"n":12,"role":"T","use":"pilot_fit","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":17,"seat_id":"seat_17","family":"C1","coarse":"medium","category":"aspect","scale":"S2","m":13,"n":7,"role":"V","use":"pilot_val","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":18,"seat_id":"seat_18","family":"C1","coarse":"medium","category":"thickness","scale":"S2","m":11,"n":9,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.04,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":19,"seat_id":"seat_19","family":"C1","coarse":"medium","category":"boundary","scale":"S3","m":16,"n":14,"role":"B","use":"pilot_boundary_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.205,"support_prototype":"C1"},
+    {"index":20,"seat_id":"seat_20","family":"C1","coarse":"large","category":"regular","scale":"S4","m":20,"n":16,"role":"R","use":"pilot_scale_resource_diag","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":21,"seat_id":"seat_21","family":"C1","coarse":"large","category":"aspect","scale":"S5","m":30,"n":16,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":22,"seat_id":"seat_22","family":"C1","coarse":"large","category":"thickness","scale":"S5","m":24,"n":20,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"B","h_ratio":0.04,"f_reference":"B","f_ratio":0.2,"support_prototype":"C1"},
+    {"index":23,"seat_id":"seat_23","family":"C1","coarse":"large","category":"boundary","scale":"S4","m":21,"n":17,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"B","h_ratio":0.03,"f_reference":"B","f_ratio":0.205,"support_prototype":"C1"},
+    {"index":24,"seat_id":"seat_24","family":"C2","coarse":"small","category":"regular","scale":"S1","m":7,"n":6,"role":"T","use":"pilot_fit","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":25,"seat_id":"seat_25","family":"C2","coarse":"small","category":"aspect","scale":"S1","m":9,"n":5,"role":"V","use":"pilot_val","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":26,"seat_id":"seat_26","family":"C2","coarse":"small","category":"thickness","scale":"S1","m":8,"n":6,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.028,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":27,"seat_id":"seat_27","family":"C2","coarse":"small","category":"boundary","scale":"S1","m":10,"n":5,"role":"B","use":"pilot_boundary_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.2,"support_prototype":"C2"},
+    {"index":28,"seat_id":"seat_28","family":"C2","coarse":"medium","category":"regular","scale":"S3","m":15,"n":12,"role":"T","use":"pilot_fit","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":29,"seat_id":"seat_29","family":"C2","coarse":"medium","category":"aspect","scale":"S3","m":19,"n":10,"role":"T","use":"pilot_fit","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":30,"seat_id":"seat_30","family":"C2","coarse":"medium","category":"thickness","scale":"S2","m":11,"n":9,"role":"V","use":"pilot_val","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.028,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":31,"seat_id":"seat_31","family":"C2","coarse":"medium","category":"boundary","scale":"S2","m":12,"n":10,"role":"B","use":"pilot_boundary_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.2,"support_prototype":"C2"},
+    {"index":32,"seat_id":"seat_32","family":"C2","coarse":"large","category":"regular","scale":"S4","m":20,"n":16,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":33,"seat_id":"seat_33","family":"C2","coarse":"large","category":"aspect","scale":"S4","m":24,"n":13,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":34,"seat_id":"seat_34","family":"C2","coarse":"large","category":"thickness","scale":"S5","m":24,"n":20,"role":"R","use":"pilot_scale_resource_diag","star":true,"purpose":"dev_pilot","synthetic_boundary":false,"h_reference":"D","h_ratio":0.028,"f_reference":"D","f_ratio":0.15,"support_prototype":"C2"},
+    {"index":35,"seat_id":"seat_35","family":"C2","coarse":"large","category":"boundary","scale":"S5","m":25,"n":20,"role":"R","use":"pilot_scale_resource_diag","star":false,"purpose":"dev_pilot","synthetic_boundary":true,"h_reference":"D","h_ratio":0.022,"f_reference":"D","f_ratio":0.2,"support_prototype":"C2"}
+  ]
+}

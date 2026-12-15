@@ -1,0 +1,19 @@
+{
+  "dataset_root": "test_1/dataset_v2",
+  "split_path": "damage_inverse_framework_2/splits/interpolation.json",
+  "output_checkpoint": "damage_inverse_framework_2/runs/forward_gnn/best.pt",
+  "seed": 20260915,
+  "split_keys": {"train": "train", "val": "val"},
+  "features": {
+    "task": "forward",
+    "include_displacements": false,
+    "include_frequencies": false,
+    "n_modes": 8,
+    "states": [0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50],
+    "verify_pairs": true,
+    "cache_in_memory": false
+  },
+  "model": {"name": "forward_gnn", "hidden_dim": 128, "num_layers": 5, "heads": 4, "dropout": 0.1},
+  "training": {"batch_size": 32, "num_workers": 0, "epochs": 200, "learning_rate": 0.001, "weight_decay": 0.00001, "lr_patience": 10, "early_stopping_patience": 30},
+  "loss": {"huber_beta": 0.1, "displacement_weight": 1.0, "frequency_weight": 1.0, "grad_clip": 5.0}
+}

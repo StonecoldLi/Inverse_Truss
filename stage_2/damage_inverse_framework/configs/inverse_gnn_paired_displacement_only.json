@@ -1,0 +1,50 @@
+{
+  "dataset_root": "test_3/dataset",
+  "split_path": "damage_inverse_framework/splits/interpolation.json",
+  "output_checkpoint": "damage_inverse_framework/runs/inverse_gnn_paired_displacement_only/best.pt",
+  "seed": 20260915,
+  "device": "auto",
+  "split_keys": {"train": "train", "val": "val"},
+  "features": {
+    "task": "inverse",
+    "inverse_mode": "paired",
+    "include_loads": true,
+    "include_displacements": true,
+    "include_frequencies": false,
+    "n_modes": 8,
+    "density": 7850.0,
+    "sensor_fraction_min": 0.35,
+    "sensor_fraction_max": 1.0,
+    "sensor_seed": 20260915,
+    "displacement_noise_std": 0.0,
+    "frequency_noise_std": 0.0,
+    "verify_pairs": true,
+    "cache_in_memory": true
+  },
+  "model": {
+    "name": "edge_gnn",
+    "hidden_dim": 128,
+    "num_layers": 4,
+    "heads": 4,
+    "dropout": 0.1,
+    "max_damage": 0.6
+  },
+  "training": {
+    "batch_size": 32,
+    "num_workers": 0,
+    "epochs": 300,
+    "learning_rate": 0.001,
+    "weight_decay": 0.00001,
+    "lr_patience": 10,
+    "early_stopping_patience": 35
+  },
+  "loss": {
+    "positive_weight": 20.0,
+    "classification_weight": 1.0,
+    "severity_weight": 4.0,
+    "all_edge_weight": 1.0,
+    "sparsity_weight": 0.01,
+    "grad_clip": 5.0
+  }
+}
+

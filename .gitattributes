@@ -1,0 +1,7 @@
+# Historical fixtures are verified against frozen SHA-256 digests.
+/Phase_1/probes/p1_a3a_multiload_schema/grid_625.json -text
+/Phase_1/probes/p1_a3b_mst_reconcile/_batch_preflight/neutral_a3a.json -text
+/Phase_1/probes/p1_a3b_mst_reconcile/neutral/02_l_saddle.json -text
+/Phase_1/probes/p1_a3b_mst_reconcile/neutral/03_box_truss.json -text
+/Phase_1/MST_ref_data_v2/02_l_saddle/model.dat -text
+/Phase_1/MST_ref_data_v2/03_box_truss/model.dat -text
