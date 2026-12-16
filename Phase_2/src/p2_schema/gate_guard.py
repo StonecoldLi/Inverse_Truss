@@ -16,6 +16,7 @@ TASK = "p2_0"
 CARDS_TASK = "p2_1a"
 DEVELOPMENT_TASK = "p2_1b"
 MECHANICS_TASK = "p2_2a"
+SANITY_TASK = "p2_3_sanity"
 WRITE_AREAS = ["Phase_2/src", "Phase_2/tests", "Phase_2/configs", "Phase_2/runs/1.2"]
 
 
@@ -59,7 +60,7 @@ def validate_approval(record, spec, reviews, task=TASK):
 
 
 def archive_bindings(root, approval, task):
-    if task not in (TASK, CARDS_TASK, DEVELOPMENT_TASK, MECHANICS_TASK):
+    if task not in (TASK, CARDS_TASK, DEVELOPMENT_TASK, MECHANICS_TASK, SANITY_TASK):
         raise GateError("unsupported_task")
     if Path(approval).is_absolute() or Path(approval) != APPROVAL:
         raise GateError("approval_wrong_path")
@@ -84,7 +85,10 @@ def authorization(root, approval, direct_request=None, task=TASK):
     except (OSError, ValueError) as error:
         raise GateError("archive_approval_unreadable") from error
     validate_approval(record, bindings["work_order"], bindings["reviews"], task)
-    return {**bindings, "mode": "record_validated", "archive_passed": True, "archive_findings": []}
+    result = {**bindings, "mode": "record_validated", "archive_passed": True, "archive_findings": []}
+    if task == SANITY_TASK:
+        result["sanity_runs"] = record.get("sanity_runs", [])
+    return result
 
 
 def validate_seal(path, expected_task=TASK):

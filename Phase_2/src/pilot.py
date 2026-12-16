@@ -19,7 +19,7 @@ from pathlib import Path
 from .p2_schema.budget_guard import BudgetError, BudgetGuard, encode, logical_bytes
 from .p2_schema.gate_guard import CARDS_TASK, LIMITS, TASK, VERSION, GateError, authorization, path_record
 from .p2_schema.acceptance import PLAN, inventory_summary, load_plan, parse_junit
-from .p2_schema.gate_guard import DEVELOPMENT_TASK, MECHANICS_TASK
+from .p2_schema.gate_guard import DEVELOPMENT_TASK, MECHANICS_TASK, SANITY_TASK
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "Phase_2/runs/1.2"
@@ -410,6 +410,14 @@ def verify(folder):
     if not target.is_relative_to(RUNS) or len(target.relative_to(RUNS).parts) != 2:
         raise GateError("verify_outside_run_or_summary")
     manifest = read_json(target / "manifest.json")
+    if manifest.get("task") == SANITY_TASK:
+        if manifest.get("kind")=="e_evidence_revision":
+            from .p2_sanity.revision import verify as verify_sanity
+        else:
+            from .p2_sanity.run_sanity import verify as verify_sanity
+        result = verify_sanity(target)
+        print(json.dumps(result,ensure_ascii=True))
+        return result
     if manifest.get("task") == MECHANICS_TASK:
         if manifest.get("kind") == "read_only_delivery_audit":
             from .p2_apdl.handoff import verify as verify_mechanics
@@ -582,6 +590,14 @@ def mechanics_controller(args,authority):
     return execute(args,authority,environment)
 
 
+def sanity_controller(args,authority):
+    if args.task!=SANITY_TASK or args.command!="run" or args.review_of or args.recover_budget:
+        raise GateError("sanity_scope")
+    environment=bootstrap_environment()
+    from .p2_sanity.run_sanity import execute
+    return execute(args,authority,environment)
+
+
 def dispatch(args):
     if args.command == "verify":
         verify(args.folder)
@@ -590,9 +606,15 @@ def dispatch(args):
         environment = bootstrap_environment()
         from .p2_apdl.revision import execute
         return execute(args, environment)
+    if args.command == "review-e":
+        environment = bootstrap_environment()
+        from .p2_sanity.revision import execute
+        return execute(args, environment)
     if getattr(args,"review_of",None) and args.task!=DEVELOPMENT_TASK:
         raise GateError("review_only_for_development")
     authority = authorization(ROOT, args.approval, args.direct_authorization, args.task)
+    if args.task==SANITY_TASK:
+        return sanity_controller(args,authority)
     if args.task==MECHANICS_TASK:
         return mechanics_controller(args,authority)
     if args.task == DEVELOPMENT_TASK:
@@ -613,7 +635,7 @@ def main():
     parser = argparse.ArgumentParser()
     targets = parser.add_subparsers(dest="command", required=True)
     execute = targets.add_parser("run")
-    execute.add_argument("--task", choices=[TASK, CARDS_TASK, DEVELOPMENT_TASK, MECHANICS_TASK], required=True)
+    execute.add_argument("--task", choices=[TASK, CARDS_TASK, DEVELOPMENT_TASK, MECHANICS_TASK, SANITY_TASK], required=True)
     execute.add_argument("--approval", required=True)
     execute.add_argument("--id", required=True)
     execute.add_argument("--summary-id")
@@ -635,6 +657,11 @@ def main():
         review.add_argument("--" + arg, required=True)
     review.add_argument("--retry-from")
     review.add_argument("--scope", required=True, choices=["frozen-D-evidence-only"])
+    review_e = targets.add_parser("review-e", help="Audit the frozen E evidence without inference or training")
+    for arg in ("id","summary-id","parent","review-of","review-index-sha256"):
+        review_e.add_argument("--"+arg, required=True)
+    review_e.add_argument("--retry-from")
+    review_e.add_argument("--scope",required=True,choices=["frozen-E-evidence-only"])
     args = parser.parse_args()
     return dispatch(args)
 

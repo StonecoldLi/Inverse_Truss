@@ -1,0 +1,15 @@
+{
+  "mother": "p2_1b/20261214T235423_e9ba3dd7",
+  "manifest_sha256": "3ACEC033F2DA1EECFF75102ED6D4B368CC7D7B2EF97C35D210C70AB7BB2D00AA",
+  "D": "p2_2a/20261215T011228_bfe6c3d8",
+  "D_prime": "p2_2a/20261215T122526_dc46acdd",
+  "E": "p2_3_sanity/20261215T134954_65b5c18d",
+  "E_gate_sha256": "6CB810839A02D596C139276B2976E82EA85A4823A9AE659FC717BB2E97F57235",
+  "parents": {"T": 12, "V": 6, "B": 6, "R": 12},
+  "checks": {"seat_00": ["1", "HMAG"], "seat_06": ["285", "HM"]},
+  "C06": [1, 0.75, 0.45, 0, 0, 0, 0, 0],
+  "direct_rel_limit": 1e-12,
+  "equilibrium_limit": 1e-10,
+  "arm": "B0",
+  "checkpoint": "best"
+}

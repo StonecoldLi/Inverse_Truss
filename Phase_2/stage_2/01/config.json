@@ -1,0 +1,14 @@
+{
+ "seed": 11, "width": 48, "layers": 4, "lr": 0.001, "weight_decay": 0,
+ "health": {"epochs": 50, "batch": 4, "train": 96, "val": 144},
+ "damage": {"epochs": 100, "batch": 3, "train": 36, "val": 18},
+ "probe_steps": 100, "warmup": 5,
+ "basis": ["D","Lr","W+X","W-X","W+Y","W-Y","S_half","S_full"],
+ "health_grid": ["raw_nonlinear","relative_nonlinear","raw_linear","relative_linear"],
+ "health_selection": "V direct 24 load equal parent case channel mean relative L2; earliest minimum; ties by grid order",
+ "range": "add parameter-free four spatial cells exchanging dynamic messages; use if better V than selected local",
+ "damage_grid": ["b1_k0","b0_k0","b1_k1","b0_k1"],
+ "damage_objective": "W B1 u,N plus same R term (P scale); mean of 3 channels; delta factor 0.01",
+ "damage_selection": "W 378 per epoch and across arms V u,N; ties earliest then grid order",
+ "large_span_m":40, "floors":[1e-12,1e-6,1.0], "signal":[1e-6,10.0,1.0]
+}

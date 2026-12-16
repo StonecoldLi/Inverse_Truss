@@ -1,0 +1,19 @@
+{
+  "development": {"dev_C2_S1_01":"233","dev_C1_S3_01":"1035","dev_C1_S5_01":"2934"},
+  "source": "02 damage_plan preselected web, H direct C06 and basis W+X",
+  "precision":"float64",
+  "model_seed":11,
+  "weights":"04 locked 130 P development-best",
+  "methods":["FE","0a","0b","1a","1b","Classic20","Arm2_20","Classic_tol","Arm2_tol","Classic_tight","Arm2_tight"],
+  "pcg":{"preconditioner":"Jacobi","maxiter":2000,"tol":1e-6,"tight":1e-12,"fixed":20},
+  "stencils":{"points":[0,0.1],"steps":[0.001,0.0005],"fine":1e-5,"contraction":0.8,"roundoff":1e-7},
+  "dual_limit":1e-8,
+  "signal_floor":[1e-6,10,1],
+  "relative_floor":[1e-12,1e-6,1],
+  "seed":2505,
+  "loop":{"tag":"dev_C1_S3_01","known_member":"1035","mechanism":"G","A":"C06","B_node":"54","B_N":-1000,
+    "initial":0.05,"bounds":[0,0.8],"max_change":0.2,"rule":"one scalar Gauss-Newton step on A, clip to trust interval; reject if Jacobian norm below 1e-12; no line search",
+    "mask":"16 nominal free Z ranks (equally spaced), 16 axial ranks (equally spaced), 4 fixed ranks. Healthy baseline visible. No noise. No member-centred selection.",
+    "methods":["FE","0a","0b","1a","1b","Classic20","Arm2_20","Classic_tol","Arm2_tol"]},
+  "scope":"development only. No model selection or test access."
+}

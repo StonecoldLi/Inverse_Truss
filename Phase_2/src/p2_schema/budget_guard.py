@@ -181,18 +181,35 @@ class BudgetGuard:
     def add(self, kind, **fields):
         if self.lock is None or self.lock.closed:
             raise BudgetError("budget_exclusive_lock_required")
-        self.peak = max(self.peak, logical_bytes(self.run_root))
+        current = logical_bytes(self.run_root)
+        self.peak = max(self.peak, current)
         event = dict(seq=len(self.events), at=datetime.now().astimezone().isoformat(), kind=kind,
                      disk_bytes=self.peak, previous_digest=self.snapshot()["event_digest"], **fields)
+        # The previous ledger remains on disk until the fully written temporary
+        # ledger is replaced. Include both it and the new event at the peak.
+        self.events.append(event)
+        try:
+            while True:
+                contents = encode(event)
+                updated = encode(self.snapshot())
+                simultaneous = current + len(contents) + len(updated)
+                if simultaneous > self.limits["disk_bytes"]:
+                    raise BudgetError("journal_write_disk_exceeded")
+                if simultaneous <= event["disk_bytes"]:
+                    break
+                event["disk_bytes"] = simultaneous
+        finally:
+            self.events.pop()
+        self.peak = event["disk_bytes"]
         path = self.events_dir / f"{event['seq']:08d}.json"
         with path.open("xb") as stream:
-            stream.write(encode(event))
+            stream.write(contents)
             stream.flush()
             os.fsync(stream.fileno())
         self.events.append(event)
         temporary = self.base / f".ledger-{uuid.uuid4().hex}.tmp"
         with temporary.open("xb") as stream:
-            stream.write(encode(self.snapshot()))
+            stream.write(updated)
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, self.ledger)

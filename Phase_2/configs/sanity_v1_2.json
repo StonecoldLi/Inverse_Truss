@@ -1,0 +1,166 @@
+{
+  "version": "P2-PILOT-V1.2",
+  "task": "p2_3_sanity",
+  "parent": "20261215T122526_dc46acdd",
+  "summary": "20261215T122526_d8a72d2d",
+  "index_sha256": "28D263ED9C01F9E1CC0EBFB2D94D459001F53EF7D81AE54614656312D4F52CC7",
+  "approval_D_sha256": "7EC76E67CB3650E181A04198B98301AFE374263B9655507A15D1E348022D4AD5",
+  "stream": {
+    "entropy": 20261213,
+    "key": [
+      40,
+      1,
+      0,
+      1
+    ],
+    "rng": "PCG64",
+    "seed": "int(SeedSequence.generate_state(1)[0])",
+    "profile": [
+      40,
+      8,
+      "seat index",
+      1
+    ]
+  },
+  "features": [
+    "xyz_m",
+    "connectivity",
+    "member_role",
+    "supports",
+    "E_Pa",
+    "nu",
+    "density_kg_m3",
+    "outer_diameter_m",
+    "wall_m",
+    "area_m2",
+    "continuous_damage",
+    "actual_force_N"
+  ],
+  "model": {
+    "implementation": "p2_sanity.model.Net",
+    "layers": 4,
+    "width": 64,
+    "activation": "SiLU",
+    "normalization": "per entity LayerNorm, no fitted statistics",
+    "broadcast": "node mean at each layer",
+    "aggregation": "shared symmetric endpoint sum, bidirectional messages",
+    "encoding": "centered XYZ and midpoint Fourier harmonics 1,2,3; orientation dyad; offset and squared distances to supports",
+    "condition": "continuous EA loss modulates messages; sum and edge severity modulate readout",
+    "readout": "free displacement and tension positive member axial force, direct",
+    "message_loss_factor": 0.125,
+    "global_loss_factor": 0.05,
+    "dtype": "float32",
+    "dropout": 0,
+    "batchnorm": false,
+    "tf32": false,
+    "amp": false,
+    "deterministic": true
+  },
+  "scales": {
+    "L": "max(Lx,Ly)",
+    "P": "sqrt(sum(F_all**2)+1)",
+    "sN": "P",
+    "su": "P L / mean(E0 A0)"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0
+  },
+  "objectives": {
+    "B0": "L0",
+    "B1": "L0+Ldelta",
+    "delta_scale": 0.01
+  },
+  "single": {
+    "seat": "seat_00",
+    "anchor_mode": "M",
+    "case": "C06",
+    "d": 0.25,
+    "objective": "B1",
+    "batch": 1,
+    "steps_max": 2000,
+    "interval": 20,
+    "consecutive": 2,
+    "total_lt": 0.01,
+    "dual_delta_lt": 1
+  },
+  "development": {
+    "arms": [
+      "B0",
+      "B1"
+    ],
+    "epochs": 100,
+    "batch": 3,
+    "pairs": {
+      "T": 36,
+      "V": 18,
+      "B": 18,
+      "R": 36
+    },
+    "roles": [
+      "second",
+      "best",
+      "last"
+    ],
+    "step_per_epoch": 12,
+    "selection": "min full precision V / 6 parents, unique healthy, mean three damaged, earliest tie",
+    "oom": "paired rollback, 3 x 1, equal weights"
+  },
+  "signals": {
+    "floor_u": 0.000001,
+    "floor_N": 10,
+    "fraction": 0.001,
+    "strong": "strictly greater",
+    "empty": "not_evaluable",
+    "weak": "keep all, absolute error"
+  },
+  "gradient": {
+    "points": [
+      0,
+      0.1
+    ],
+    "h": [
+      0.001,
+      0.0005
+    ],
+    "direction_count": 19,
+    "fine_le": 0.00001,
+    "contraction": 0.8,
+    "roundoff": 1e-7,
+    "dtype": "float64",
+    "ad": "scalar leaf, fixed M and coupled G, independent checkpoint copy"
+  },
+  "regression": {
+    "seats": [
+      0,
+      13,
+      24
+    ],
+    "states": [
+      "H",
+      "upper_chord_M"
+    ],
+    "permutation": {
+      "float32": 0.00001,
+      "float64": 1e-10
+    },
+    "cases": 6
+  },
+  "profile": {
+    "scale_count": 5,
+    "selection": "minimum seat, upper chord",
+    "arm": "B1",
+    "epoch": 100,
+    "warmup": 5,
+    "measured": 100,
+    "batch": 1,
+    "validate": "all V"
+  },
+  "hard_stop": "failed required check or insufficient resource; no expansion or blind test"
+}

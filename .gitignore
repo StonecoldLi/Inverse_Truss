@@ -20,6 +20,12 @@ dist/
 /stage_4/Dataset/
 runs/
 outputs/
+results/
+cache/
+sealed/
+vault/
+private/
+predictions/
 artifacts/
 checkpoints/
 weights/
@@ -54,6 +60,7 @@ _agent_workspace/
 .env
 .env.*
 !.env.example
+*.dpapi
 *.pem
 *.key
 .vscode/
