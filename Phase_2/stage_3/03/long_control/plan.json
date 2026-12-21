@@ -1,0 +1,63 @@
+{
+  "arm": "B11L",
+  "round": 1,
+  "target": "B11",
+  "trigger": "989d01de6bd0c5d0a5f361c4820df761a6f9c65d2fb9845179a5cf122eec9b46",
+  "params": 12984,
+  "restriction": "bilinear transpose divided by column mass on normalized XY; free forces only",
+  "graph": "5x5, four neighbors with inverse squared plan spacing, lazy symmetric diffusion I-0.8 L/max degree",
+  "taps": [
+    2,
+    8
+  ],
+  "heads": [
+    "horizontal",
+    "vertical",
+    "layer signed gradient of vertical",
+    "support distance modulated vector"
+  ],
+  "interpolation": "bilinear, endpoint difference for axial, independent readouts",
+  "extra_rng": [
+    3104,
+    341,
+    "seed"
+  ],
+  "library": "H+",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "steps": 20000,
+  "lr": 0.001,
+  "batch": 16,
+  "selection": "0.5 template + 0.5 inner every 100 updates",
+  "D_ref": "B11",
+  "endpoint": "fixed 20k ID inner",
+  "distance": "same 01 points, bins 0-4/5-8/9+, both masks nonempty for near vs far, all nonempty far separately",
+  "boot": 2000,
+  "boot_seed": 3104,
+  "old_D": "40a86df0e75ee245631bc1193db4dc204286258aede41a81aa0ee4499ee81a9f",
+  "slots": "d5986db4f0e6caec0d4edb4903c669f9799a6f4fe0d54965fa2251cf6a67b5ef",
+  "orders": {
+    "11": "9a501133443ec2e095e0ba1830d1f17fce8c6a88ee9dbcae8f2c926deab3cde8",
+    "29": "9ad21fa536ad7c3eb8bdef8ea5c36538475c4e573438857cf39fb06ebe3b9086",
+    "47": "1db453f1c5213f2bc0b5ce00a80fb04f82650ff554b4d46c599c1d0fcb620817"
+  },
+  "evidence": {
+    "model03.py": "e34333d07bd9efcb38145401f56c052c561e82bfb39042c721ffc4e93f0a3e77",
+    "engine03.py": "c592ee0ffa446cda7bc0642a17fe70578e084a5584b044301b4747a8e1932fdd",
+    "budget.json": "82d314275cb4ed4c8b2a4d137a0f0e4261fc3fbb2323428bf0edab9d0c1d0792",
+    "bounds_gate.json": "bea463e8e635212ccc1f226717f1cab58788330ada50baf5780c3f7b6c8c4983",
+    "cost_probe.csv": "899ca9b060ca3a564812e184c0a3e0ff0d9968f7930d5797af9b6c887b442c65",
+    "distance_bins.csv": "ee5653d1b67093fafe2018a041781362c704cb15ff6852571f974f8c8fd84558"
+  },
+  "locked": {
+    "long_model.py": "ac8830a0f314d76b9afe7118638bc456eb04b334dfb970fd5bad859197f40fef",
+    "long_plan.py": "3f124e39a47a12dc9a07afb0fb6a2583fc94c1f11cac3013bb38850f33e8b44a",
+    "long_prepare.py": "35b6140a86a944ce93ac216cef3ab665322515796ae2c59c6de91c0087ba95ee",
+    "long_train.py": "6974d954782a4cc2816a1dff6835e8707841b984590734882ad0b74113e2a55a",
+    "batch_pairs.csv": "203d03dd0860b9c94efc769148b302e8cfe618e9e36ed821b9dea52be66fa594",
+    "initialization.csv": "c0e5ae9e032e7eb31b03459d0e3735542ab37eb78be48c3312205ba722929dcc"
+  }
+}

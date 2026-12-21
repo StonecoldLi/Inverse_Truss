@@ -1,0 +1,47 @@
+{
+  "version": "T01-1.2",
+  "registration": "T01-1.1 reviewed physical fields and ordered sensor locations, invariant to renumbering",
+  "derivative_layout": "map the original ordered sensors, no reselection",
+  "n25_sha256": "58fbf75706d8649134f76e33c83c4a76ca4a63ed824f2915c580897bf1217842",
+  "todo": "v1.2",
+  "role": "train",
+  "n": 25,
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "layout": "archive-first-free-Z/farthest-XYZ/ceil10pct",
+  "fraction": 0.1,
+  "unit": "mm",
+  "noise_applied": false,
+  "noise_seed": null,
+  "noise_ratio": 0.005,
+  "sigma_min_mm": 0.01,
+  "baseline": "same load H, archived, no replicas",
+  "covariance": "diagonal single reading sigma^2 in mm^2; independent difference 2 sigma^2",
+  "seeds": {
+    "renumber": 11,
+    "transport": 61221,
+    "gate_FE": 11
+  },
+  "threads": 1,
+  "force_delta_atol_N": 1e-8,
+  "relative_l2": 1e-8,
+  "absolute_l2": [
+    1e-11,
+    0.00001,
+    0.00001
+  ],
+  "training": false,
+  "normalization_fit": false,
+  "extensions_disabled": [
+    "strain",
+    "N",
+    "R",
+    "time_history",
+    "frequency",
+    "mode_shape",
+    "other_direction"
+  ],
+  "split": "parent before derivation; one train group per parent; archive interface check only"
+}

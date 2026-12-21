@@ -18,6 +18,9 @@ dist/
 /dataset/
 /datasets/
 /stage_4/Dataset/
+/Phase_2/stage_3/07/test/
+/Phase_3/stage_1/*/labels/
+/Phase_3/stage_1/*/submitted/
 runs/
 outputs/
 results/

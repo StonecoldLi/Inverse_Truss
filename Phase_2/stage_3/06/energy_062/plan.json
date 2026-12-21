@@ -1,0 +1,48 @@
+{
+  "task": "06.2",
+  "distribution": "S",
+  "state": "H",
+  "model": "B11 H+ displacement",
+  "initial": [
+    0,
+    1,
+    2,
+    5,
+    6
+  ],
+  "optimizer": "Adam lr=0.001, betas=(0.9,0.999), eps=1e-8, fresh per run",
+  "batch": 16,
+  "lambda_grid": [
+    0.0,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "pilot_steps": 1000,
+  "pilot_seed": 11,
+  "formal_steps": 20000,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "pilot": "03.probe03: order(25,11,1000,S_pilot25)[1]",
+  "positions": 16000,
+  "Hplus_sha": "7970904d17bdd96f346658745f8712f39d6d0f011e81642b52c2e3eb6b0b0d1e",
+  "distinct_from_130": 15995,
+  "pilot_roster_sha": "99365941c60541b04860f271dfd4ba25cce5a0b658985991ea25d72121217775",
+  "pilot_order_sha": "d55fe17913002e1caef1756d3e01151b5052402dfe3d53e13d5d0d3e5619a61f",
+  "selection": "smallest unpenalized 0.5*(template E + inner E) on 612 valid keys at step 1000 among nonzero lambdas, tie smaller",
+  "endpoint": "fixed step 20000, ID_inner, compare with 06.1B and direct independently by D",
+  "Lr_m": 45.0,
+  "length_reason": "common span reference in stage_2/03/ops.py, L/45-1",
+  "denominator": "max(||Ff||^2*Lr/mean(E*A),floor_J)",
+  "floor_J": 1e-12,
+  "loss": "L0+lambda*mean(Pi/den), signed",
+  "balance_penalty": false,
+  "manifest_B": "6e6dd65ef60af3c785fc41747bed4bd78df2aa74cba65f32fcaae94e59dedd55",
+  "source": "8ecbb2a16e431ccc84490cc8c52d395e09b4497d66c6a59ecc27e3da69ca12b9",
+  "probe": "5a6742af837437545709caa3a5505c2d9c07a8a8155a3c8da6e8b3a5dde942f1",
+  "python": "3.10.21 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:35:39) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.2.6"
+}

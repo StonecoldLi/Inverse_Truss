@@ -1,0 +1,21 @@
+from typeset07 import *
+# 29
+start()
+h('3.8  本章小结')
+para('本章研究了双层网架在多荷载作用下的线弹性静力正演问题。以平面、柱面和球面网架为对象，采用统一的有限元计算方法求取位移、杆件轴力和支座反力，并通过独立组装和 ANSYS 计算核验参考解。在区分原组合、荷载作用区变化和局部荷载的基础上，考察了荷载表示、结构尺度和物理约束对预测结果的影响。主要结论如下。')
+para('（1）原组合的荷载压缩误差很小，集中力作用下则同时存在荷载位置丢失和响应表示不足。对 60 个未参与建模的结构，补充空间荷载并引入局部传力支路，使风雪内插综合误差由 25.19% 降至 21.56%。其中偏雪的改善较明显。四角风总响应的误差为 20.39%，局部增强吸力引起的响应误差达 60.18%。评价非均匀荷载时应分别考察总量与增量。',before=4)
+para('（2）在训练结构数量不变的条件下，引入大尺度结构，使 S4～S5 组内插综合误差由 27.08% 降至 20.17%。在未出现过的网格尺寸上也观察到这一趋势。小尺度组误差略有增加。新增内部支承和改变上弦连接方式均使预测精度降低，跨尺度的改善尚不足以说明模型可以直接用于其他支承和连接形式。',before=4)
+para('（3）杆件本构恢复能够保证位移、轴力和反力的相容性。受位移表示能力限制，轴向变形及支座反力的恢复误差较大。势能约束对重训后的硬恢复模型有所改善。平衡约束进一步降低了不平衡力，但未同步提高三个通道的精度。直接预测模型的关键杆件和控制组合仍需逐项复核。',before=4)
+para('（4）在实测的计算条件下，对同一网架复用刚度分解并叠加基本工况响应，兼具较高的精度和计算效率。测试范围为理想铰接、健康状态和小变形静力分析。真实工程中节点刚性、实际边界及材料差异的影响仍需有独立工程资料支持。',before=4)
+para('（5）相邻杆件截面互换和全杆灵敏度检验表明，预测总响应相近时，参数导数的大小和方向仍可能有较大偏差。因此，下一章在进行模型参数识别时，采用有限元平衡方程计算响应，利用伴随方程求取参数梯度，并以独立观测量检验修正效果。',before=4)
+# 30
+start()
+h('本章参考文献')
+ref(1,'CHOU Y T, CHANG W T, JEAN J G, et al. StructGNN: An efficient graph neural network framework for static structural analysis[J]. Computers & Structures, 2024, 299: 107385.','https://doi.org/10.1016/j.compstruc.2024.107385')
+ref(2,'DU H, FENG R, YANG Z, et al. MeF-GCNN spatial graph convolution surrogate for space-truss displacement and axial-force prediction[J]. Journal of Building Engineering, 2026, 125: 116132.','https://doi.org/10.1016/j.jobe.2026.116132')
+ref(3,'GILMER J, SCHOENHOLZ S S, RILEY P F, et al. Neural message passing for quantum chemistry[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 1263-1272.','https://proceedings.mlr.press/v70/gilmer17a.html')
+ref(4,'KINGMA D P, BA J. Adam: A method for stochastic optimization[C]//Proceedings of the 3rd International Conference on Learning Representations. San Diego, 2015.','https://arxiv.org/abs/1412.6980')
+ref(5,'NGUYEN-THANH V M, ZHUANG X, RABCZUK T. A deep energy method for finite deformation hyperelasticity[J]. European Journal of Mechanics - A/Solids, 2020, 80: 103874.','https://doi.org/10.1016/j.euromechsol.2019.103874')
+ref(6,'EFRON B. Bootstrap methods: Another look at the jackknife[J]. The Annals of Statistics, 1979, 7(1): 1-26.','https://doi.org/10.1214/aos/1176344552')
+ref(7,'HESTENES M R, STIEFEL E. Methods of conjugate gradients for solving linear systems[J]. Journal of Research of the National Bureau of Standards, 1952, 49(6): 409-436.','https://doi.org/10.6028/jres.049.044')
+ref(8,'HAUG E J, CHOI K K, KOMKOV V. Design sensitivity analysis of structural systems[M]. Orlando: Academic Press, 1986.','https://katalog.bibliothek.kit.edu/bib/192508')

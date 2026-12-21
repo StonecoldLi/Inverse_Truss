@@ -1,0 +1,56 @@
+{
+  "task": "06.2 P1 balance vs hard",
+  "distribution": "S",
+  "state": "H",
+  "slots": "H+",
+  "initial": [
+    0,
+    1,
+    2,
+    5,
+    6
+  ],
+  "lambda_grid": [
+    0.0,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "training_loss": "L0 + lambda * mean(||Kff u - Ff||^2 / max(||Ff||^2, floor_N2))",
+  "floor_N2": 1e-24,
+  "units": "N^2 before scaling. Dimensionless total. Energy below for evaluation ONLY.",
+  "Lr_m": 45.0,
+  "floor_J": 1e-12,
+  "potential_weight": 0,
+  "optimizer": "Adam lr=0.001, betas=(0.9,0.999), eps=1e-8, fresh per run",
+  "batch": 16,
+  "pilot_steps": 1000,
+  "pilot_seed": 11,
+  "pilot_graphs": 25,
+  "pilot_positions": 16000,
+  "Hplus_sha": "7970904d17bdd96f346658745f8712f39d6d0f011e81642b52c2e3eb6b0b0d1e",
+  "formal_steps": 20000,
+  "formal_graphs": 130,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "formal_positions_per_seed": 320000,
+  "selection": "smallest unpenalized 0.5*(template E + inner E) on 612 valid keys at step 1000 among nonzero lambdas, tie smaller",
+  "endpoint": "fixed step 20000 index 199; D on 18 parents ID_inner; large separately",
+  "trigger": "All 216 ID_inner potential relative free residuals exceed 1",
+  "trigger_sha": "f1ed8f180ac68eba934f2c1f46573de0b527cd855de48dc68254ec1cb33c9505",
+  "pilot_zero": "energy_062/pilot/arm_0",
+  "formal_zero": "hard_B/runs/hard_{seed}",
+  "manifests": {
+    "manifest_A.csv": "72e144f95c925dd66e75acb9a2b7d4880a8d99ca42de49ae8ac19c31f6a788c6",
+    "manifest_B.csv": "6e6dd65ef60af3c785fc41747bed4bd78df2aa74cba65f32fcaae94e59dedd55",
+    "manifest_062.csv": "32959c6a4aff7e01f2b7a3b9381731ee7dee7a8c4f51f084f281290bbfaa4288",
+    "manifest_063.csv": "8caa254ec1d9df34f228384d8065faabfc0b5789ed18fc92b84d8e3e1f4583eb"
+  },
+  "source": "ac83a8295b5f454b9958414c9a9fc26c4160ddebe829159d3312b986a21d0faf",
+  "python": "3.10.21 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:35:39) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3"
+}

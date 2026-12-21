@@ -1,0 +1,67 @@
+{
+  "version": "T02-A 1.0",
+  "timestamp": "2026-12-21T19:40:51.956+08:00",
+  "tag": "dev_C2_S1_01",
+  "source_sha": "bc169eccb0970527ca28501efda3fce62f2ef9a9a53a9e434afc1b78ad71d672",
+  "checklist_before": "bae1e28720644430999c020c746f67f0e532e45dc622c7d0ab87643dd926af03",
+  "K1": "6d3b4b0daa9589df6771bd123e86eb5e1c78c63233462da54c054571a6b328bc",
+  "approved": "02ee0f886f3bae0e98d8bb7058eb616dc31641763b3b3c5a919fc124b8ea399e",
+  "files": {
+    "plan.md": "57f06670fa562de496cbe2dce36cbdc02307d87028a7a898b9d06aa351da6d94",
+    "split.csv": "3a4cba96c765309d3e2cc23da6049d786a0d35cdb2e4c23bd6303cee3cc6105d",
+    "selection.csv": "3807b6d9742b87a21899e30cda9c64ed46dd4cdfe6074d2cc0621ef85081fc63",
+    "layout.csv": "ecda5eb9938a2e3c57c7847509fcdbbb31f77947a85aef4bb21b3154aa925266",
+    "mirror.csv": "91c2c18ce9311dfebb38a6c0e721b9ba2846befee51144ab81786c66a21bf1fe",
+    "visible/model.json": "f618404b503e6b8b5eeced936a571cc9e3680975e0a269ee26d4518a13964735",
+    "verification/projection.json": "e0f350cade8cfc519b9113fee48ce20eae79513d162b5e3d2d3155854703b37e",
+    "run.py": "b69d795f4a14d13342765ab9938557e914ccc704892520f3dab9b14c7028d5fd",
+    "mechanics.py": "fb0a0bda1b692e6c13a2ac98f454b3bcf5f30c1dd39e4e4c98e52e0f601219d0",
+    "register.py": "be54a934dbe2c761b768362f76b35fa3fbc855cb2220789b138e2774d378064c",
+    "mirror.py": "258b114f15445eac855001c4afb917c7ae4265e2861f666174af52ccd26c2f0f"
+  },
+  "static_points": 72,
+  "prefix": [
+    72,
+    36,
+    18,
+    8,
+    4,
+    1
+  ],
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "holdout": "S_half",
+  "excluded_from_supplement": [
+    "S_half"
+  ],
+  "sigma_mm": [
+    0.014746979064448346,
+    0.01
+  ],
+  "fixture_prep_ms": 13.948799999999984,
+  "rates": [
+    0.1,
+    0.25
+  ],
+  "continuous": "per member Uniform(0.1,0.25)",
+  "seed": 211221,
+  "shuffle": 211222,
+  "permutation": 211223,
+  "domain": [
+    0.0,
+    0.8
+  ],
+  "tau_abs": 1e-07,
+  "tau_rel": 1e-10,
+  "den_min": 1e-08,
+  "balance_max": 1e-09,
+  "delta_atol_m": 1e-11,
+  "delta_rtol": 1e-06,
+  "near_distance": 1.0,
+  "estimate_atol": 1e-06,
+  "damage_states": 672,
+  "healthy_states": 1,
+  "interpolated_states": 336
+}

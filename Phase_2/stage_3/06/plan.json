@@ -1,0 +1,63 @@
+{
+  "task": "06.1A",
+  "training_steps": 0,
+  "FE_solves": 0,
+  "groups": {
+    "ID_inner": 72,
+    "large_inner": 48,
+    "dev_template": 540,
+    "train_template": 270
+  },
+  "first_check": [
+    "dev_C1_S3_01",
+    "C06",
+    "S350"
+  ],
+  "weights": "S B11 H+ fixed 20000 w0-w8[199]",
+  "order": [
+    "inner",
+    "dev_template",
+    "train_template"
+  ],
+  "cuts": [
+    1e-10,
+    1e-12,
+    1e-14
+  ],
+  "physical_tol": 1e-10,
+  "square_tol": 1e-09,
+  "boot_seed": 6101,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "python": "3.10.21",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "input_sha": {
+    "../03/model03.py": "e34333d07bd9efcb38145401f56c052c561e82bfb39042c721ffc4e93f0a3e77",
+    "../03/engine03.py": "c592ee0ffa446cda7bc0642a17fe70578e084a5584b044301b4747a8e1932fdd",
+    "../03/fit03.py": "76ece41ed7709037600abcef21783b3b0b2f54d1a5cfda9dda7362d7ab4e6f00",
+    "../03/probe03.py": "5a6742af837437545709caa3a5505c2d9c07a8a8155a3c8da6e8b3a5dde942f1",
+    "../03/physics_audit.csv": "82131e3b9488c0d20b2ca77af68d54cc7abe9a176e963b7fd210deaf85519a12",
+    "../03/manifest.csv": "136b9800f76bb1e0ab3d7942dafe7a1ee017bd9fb9579661bb529edc1140f1cb",
+    "../03/healthy_slots.csv": "d5986db4f0e6caec0d4edb4903c669f9799a6f4fe0d54965fa2251cf6a67b5ef",
+    "../03/runs.csv": "0018954ab482b26c85ff88e8187e5eb56be51922a7a8dae4edb1ab77570322ed",
+    "../04/decision.md": "dced1751c260db4b90c1b4deff70c6f26eadaea69a820e836c7ba1dd5312a4ab",
+    "../04/scale_split.csv": "7f8f6af1c4ccffc4da1577c6f76f75ecc5642a7e9773a0bfca653d06a0c2339e",
+    "../04/direct_heads.csv": "77d4b1914557803a46aee5280179bef0ed9cb6b1e7765095caab28c450744435",
+    "../04/growth.md": "3552d30d4424e067e15f48748f01090f8c4f843035139a7ca19f876e92281d4b",
+    "../04/growth/parents.csv": "af864069d54f7e36b66f904b3aab3b31f7cdca2e6f2160d0411cb31a7132bb83",
+    "../04/manifest.csv": "e1a1bb4c2d0d16359a1fa73e156a4473b1a8b4048594a590a902a524ccdd9bf3",
+    "../02/view02.py": "75c087518c7cfedabe2ad82d11c035081438bc29600afa331138ae26ebe6d9d4",
+    "../02/data_views.md": "4b14f2563d11ffc73afedde9dff0e330d5a9a0ba2ffeec8426c798e609b66785",
+    "../02/loads.csv": "d3fe1c9824f65b1647c1c8c7397be747ad4b21306329e11742c1b314bd0db63f",
+    "../../stage_2/03/ops.py": "e29efbf885ed2f3f05d42b5057af22f7747ecefa0576a3288ec0371dd29b31a7",
+    "../02/views/dev/catalog.json": "58987d2745eca5ff0e2c2e0bfb91a3518c4693a2fbb2a7c362de1bb746ac2494",
+    "../02/views/select/catalog.json": "9c47c5ad79b3d7d08c2abb43720258f34d7911318e66f5f5b28de718c8289d4f",
+    "../02/views/train/catalog.json": "fc2e96957bb3baad69a111ad44f9068bb01d0f439aaa4b75343e1e65aa52c038"
+  },
+  "roster_sha": "edf7ca04a692b92837833b99c298c8ff90bf40716d8a2360fc0b089301f28894",
+  "sample_sha": "d4dc5e300a782e9d75846f192411b48d0b39ed2f30c18820f1a50db777f99dc4"
+}

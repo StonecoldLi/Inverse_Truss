@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "time": "2026-12-21T21:12:27.409+08:00",
+  "reference": {
+    "Phase_3/astra_phase3_stage1_todo_v1.0_20261221.md": "102cc4439606e75506608eb2f1b441b563d2ac317cf93c0e9598a888395d3061",
+    "Phase_3/stage_1/T01_Review_KR/v1.2/decision.md": "6d3b4b0daa9589df6771bd123e86eb5e1c78c63233462da54c054571a6b328bc",
+    "Phase_3/stage_1/T02-A_Review_KR/decision.md": "95a0bdc65fbdc355cf4aac95119572279fda7e08a3dddf76a7630d1df0ef8df3",
+    "Phase_3/stage_1/T02-A/visible/model.json": "f618404b503e6b8b5eeced936a571cc9e3680975e0a269ee26d4518a13964735",
+    "Phase_3/stage_1/T02-A/layout.csv": "ecda5eb9938a2e3c57c7847509fcdbbb31f77947a85aef4bb21b3154aa925266",
+    "Phase_2/stage_2/02/learning/dev/catalog.json": "021ea66cc74139390944feaee2667cd13c496469f2f2658a668635a21fc448fd"
+  },
+  "graphs": {
+    "C2": {
+      "graph": "C2",
+      "tag": "dev_C2_S1_01",
+      "parent": "group:844424727a61c1fc9036b17a8963a885d7c24a2d92c470ebc09b0376faa62e87",
+      "group": "dev_design",
+      "members": 336,
+      "points": 72,
+      "sparse": 8,
+      "bound": "all loads,rates,layouts,noise,healthy,permutations",
+      "inputs_sha": "10eb368495506fc7a0c6e66af58a9dd54d2bf4bb950825f7f77c16c0036ea26f",
+      "sigma": [
+        0.014746979064448346,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "first_prepare_ms": 78.84840000000004,
+      "den_min": 0.283164246935542,
+      "max_balance": 2.4732488341241177e-14,
+      "max_bres": 2.0996871636575115e-15,
+      "actions": 160,
+      "seed": 211251
+    },
+    "F1": {
+      "graph": "F1",
+      "tag": "dev_F1_S1_01",
+      "parent": "group:4ae5876a72ead254f094b494d7f035810d6d5993bc099b1771bf14056c8a7305",
+      "group": "dev_design",
+      "members": 432,
+      "points": 120,
+      "sparse": 12,
+      "bound": "all loads,rates,layouts,noise,healthy,permutations",
+      "inputs_sha": "9e5fa9258bfebb97df885595879debe8f754f187616dddb898fdf460baa0f2b9",
+      "sigma": [
+        0.12068002303102258,
+        0.04237090110541766,
+        0.04267578298054777,
+        0.042370901105417705
+      ],
+      "first_prepare_ms": 116.00909999999998,
+      "den_min": 0.19999999999999962,
+      "max_balance": 2.755148057050857e-13,
+      "max_bres": 2.681041058722021e-15,
+      "actions": 264,
+      "seed": 211252
+    }
+  },
+  "loads": [
+    "C06",
+    "W+X",
+    "W+Y",
+    "W-X"
+  ],
+  "holdout": "S_half",
+  "rates": [
+    0.1,
+    0.25,
+    0.5,
+    0.8
+  ],
+  "domain": [
+    0,
+    0.8
+  ],
+  "noise": [
+    "main",
+    "fixed"
+  ],
+  "repetitions": 4,
+  "calibration": 512,
+  "health": 512,
+  "alarm_order": 488,
+  "plan_sha": "960daabea7807defd9c353aeccfd8f53a414b2298d7ec55100bc7e4e8f66c13b",
+  "scripts": {
+    "register.py": "766581c853662d19302272f62d6bf31728c568ea09d83b899f986dd85401d71c",
+    "physics.py": "bb7be301b24549fe9423f56b5cb078f463d94020ce1c79b1822a91f5d38ae6f3",
+    "run.py": "4f411398cb41a41cb6504711268f45b4ecc862773ec45b32c26d406611ed3261"
+  }
+}
