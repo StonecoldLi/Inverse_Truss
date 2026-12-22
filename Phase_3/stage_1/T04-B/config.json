@@ -1,0 +1,173 @@
+{
+  "path": "development_exploratory",
+  "independent": false,
+  "receipt": null,
+  "candidate": "geo10/A0",
+  "conditions": [
+    "geo10",
+    "support",
+    "section",
+    "loadplus",
+    "loadminus",
+    "drift"
+  ],
+  "sources": {
+    "plan.md": "020252ab73e987fe8f5d200a123f61394f1c1afeb7c0fe6a0d68a4c863231e46",
+    "checklist_v1.12.md": "ea1b14fe6552e48334b8eaa6f96fb6ad388547ab55e57ef4f7d305c6cfcd6caf",
+    "split.csv": "7f9423aee8b79dd7d235836c603c25ea8368648b35ec42bdcf40f7ad2502785f",
+    "lineage/folds.csv": "99f7c878b96b19de2607c7500b9aa3d7c4ec35fc38f8b3525f51a92c46fe69d0",
+    "../T03-B_Review_KR/decision.md": "d836a7433c49b618425938087e87cf28a53bfe788a8e90f6e0a6d1ff4895c09d",
+    "../T04-A_Review_KR/decision.md": "85aaa88727037190e7333faadc7475af7d350e2b6f7da05490855e59dbd4e842",
+    "../T04-A_Review_KR/evidence.md": "3e3a4b90df937a72d46ff1cfe5d94b294e94fb59ce957856ae71f3e267003a1f",
+    "../T03-B_Review_KR/evidence.md": "5a09e610664e531404ed87a54523be6e18bde7e9801dfc38830236b1cbb04442",
+    "../T03-B/split.csv": "f30f246659a094ad54752271d1c9a52bcb35da3bcb74adec011a64ac68a74d7f",
+    "../T04-A/manifest.csv": "ef03de4bef54572b68fa65ba665ca7415ceb3e7f9f5b4434ba538b90f1fe8cdf",
+    "../T04-A/split.csv": "7f9423aee8b79dd7d235836c603c25ea8368648b35ec42bdcf40f7ad2502785f",
+    "../T04-A/cases.csv": "88d0c3e978e4eaab160de2b2b6077546ff2d24899e50fe2d11f9a7415189badf",
+    "../T04-A/truth.csv": "001b240ebcac726d1ae022031cdf5da2556fb9287bd9b89c0ed41e0aafce4f2a",
+    "../T04-A/thresholds.csv": "58978eb0ed61e8c538107615912de6cb0f25135f02f0138672973e02a0424bda",
+    "../T04-A/hard_keys.csv": "f63e2f6b9157611926c8b24d81c37c06c018bfc04bb7f40e4f342a5243063b4e",
+    "../T04-A/baseline.json": "71ea99d162a2d5102ca93fd98e9e69ca48407970f031e923d607bd62696bf66b"
+  },
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "health_and_current_each": "2*ceil(n_free_z/10)",
+  "frames_each": 2,
+  "trigger": false,
+  "added_reads": 0,
+  "search": "all",
+  "limit": 3,
+  "amplitude": [
+    0.0,
+    0.8
+  ],
+  "prior_D": 0.5,
+  "interval": "equal-tail 95%",
+  "selection": null,
+  "p_q": "sigmoid(a*x+b), sum BCE + ((a-1)^2+b^2)/2, a>=0",
+  "reject": "alarm and q < primary fit rank 6/120 or structural",
+  "alarm": "score > H[115 of 120 ascending] and valid improvement, regardless of location abstention",
+  "resample": {
+    "unit": "parent",
+    "draws": 2000,
+    "seed": 11
+  },
+  "folds": {
+    "0": {
+      "fit": [
+        "27",
+        "30",
+        "33",
+        "36",
+        "39",
+        "42",
+        "45",
+        "48",
+        "51",
+        "54"
+      ],
+      "health": [
+        "26",
+        "29",
+        "32",
+        "35",
+        "38",
+        "41",
+        "44",
+        "47",
+        "50",
+        "53"
+      ],
+      "evaluate": [
+        "25",
+        "28",
+        "31",
+        "34",
+        "37",
+        "40",
+        "43",
+        "46",
+        "49",
+        "52"
+      ]
+    },
+    "1": {
+      "fit": [
+        "25",
+        "28",
+        "31",
+        "34",
+        "37",
+        "40",
+        "43",
+        "46",
+        "49",
+        "52"
+      ],
+      "health": [
+        "27",
+        "30",
+        "33",
+        "36",
+        "39",
+        "42",
+        "45",
+        "48",
+        "51",
+        "54"
+      ],
+      "evaluate": [
+        "26",
+        "29",
+        "32",
+        "35",
+        "38",
+        "41",
+        "44",
+        "47",
+        "50",
+        "53"
+      ]
+    },
+    "2": {
+      "fit": [
+        "26",
+        "29",
+        "32",
+        "35",
+        "38",
+        "41",
+        "44",
+        "47",
+        "50",
+        "53"
+      ],
+      "health": [
+        "25",
+        "28",
+        "31",
+        "34",
+        "37",
+        "40",
+        "43",
+        "46",
+        "49",
+        "52"
+      ],
+      "evaluate": [
+        "27",
+        "30",
+        "33",
+        "36",
+        "39",
+        "42",
+        "45",
+        "48",
+        "51",
+        "54"
+      ]
+    }
+  }
+}

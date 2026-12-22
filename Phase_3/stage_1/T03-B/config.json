@@ -1,0 +1,55 @@
+{
+  "version": "T03-B.1",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "arms": [
+    "B",
+    "BX",
+    "Bplus",
+    "Local",
+    "NoSigma",
+    "MeanPool",
+    "Balanced"
+  ],
+  "noise_seed": 11,
+  "max_steps": 10000,
+  "every": 250,
+  "patience": 8,
+  "batch": 4,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "gradient_clip": 5.0,
+  "width": 24,
+  "attention": 8,
+  "layers": 3,
+  "theta": 0.05,
+  "mechanism": "M",
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "primary": [
+    0.1,
+    0.25
+  ],
+  "strong": [
+    0.5,
+    0.8
+  ],
+  "sigma_floor_mm": 0.01,
+  "baseline": "independent paired delta",
+  "delta_inputs": "6904a4abc40b200c33de2c260ca95ac25ca91bb332a4054e5667d50003098be6",
+  "fixed": {
+    "plan.md": "67f44fc0ca0f4f238c57ff3407d744c6f7bc2247a9c73b905193f966988a0bd2",
+    "register.py": "f2ff14a4ec158038fb5b2704a2629785949aa75f3da55b76ce9afee3e387bf3c",
+    "split.csv": "f30f246659a094ad54752271d1c9a52bcb35da3bcb74adec011a64ac68a74d7f",
+    "requests.csv": "a8de43ca79c6bbc3cfa57542382889ab857fe471d891bca35eba11dec948a5ff",
+    "checks.json": "c4bd9056530d1130f2d266113540f0b989633d77ed3a144b25d6fc50ffc9c4e0",
+    "observations.py": "ddcb1579bf9b3b49d727e76473459da4bd027953f9a05e9a9ff6c87e9d9af3b0"
+  },
+  "selection": "9a806b995567299f11aa929622a422621e77539e7e0246e57a1ed4f4e8008f1b"
+}

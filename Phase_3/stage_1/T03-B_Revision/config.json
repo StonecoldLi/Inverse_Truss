@@ -1,0 +1,15 @@
+{
+  "version":"T03-B.1.1-dev",
+  "inputs":["delta_mm","valid","sigma_mm"],
+  "mechanism":"M","loads":["C06","W+X"],"delta_std_factor":"sqrt(2)","ratio":0.10,
+  "train":25,"dev":30,"levels":[0.10,0.25],"stress_levels":[0.50,0.80],
+  "folds":3,"alpha":0.05,"calibration_rank":115,"nominal_n":360,
+  "bootstrap":2000,"bootstrap_seed":20261222,
+  "seeds":[11,29,47],"model":{"width":8,"batch":[2,2],"lr":0.003,"ridge":0.001,"grad_cap":5.0,"steps":10000,"period":250,"patience":8,"min_gain":0.0},
+  "M":{"U":0.1,"Beta26":0.9,"range":[0.0,0.8]},"prior_healthy":0.5,
+  "k":10,"max_pairs":45,"joint_cycles":24,"pair_penalties":["original","log_n","two"],
+  "l1":{"lambda_relative":0.35,"tol":1e-6,"max_sweeps":2500},
+  "ard":{"iterations":16,"prior_initial_std":0.20,"prior_floor":1e-9},
+  "independent_repeats":{"draws":64,"seed":636302,"policy":["A0","P10","U3","M3","R3"]},
+  "source_hashes":{"a":"b5501a6cf25b236f070a477e0958da184113a1d6b3c0cc369366c1e1f62c17e7","b":"09bbb38aea5e10d9a8fb4ba789227c5be57aeb1178a95dea92979128131f0b5f","review":"57468c11085139ab85906e91608865b9014ba5a12ea3c601bf585aeb5d2ea54f","list":"aea3216113d1ed469cd7a1a006ec0cc761ca5ac2ae421f29fdda11b900385f03"}
+}
