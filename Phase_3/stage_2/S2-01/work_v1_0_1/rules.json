@@ -1,0 +1,87 @@
+{
+  "version": "S2-01/A0/1.0.1",
+  "protocol": "astra_phase3_stage2_todo_v1.0_20261223#S2-01",
+  "scope": "exposed dev only",
+  "primary": "main/raw/mc",
+  "noise": [
+    "main",
+    "fixed"
+  ],
+  "projection": [
+    "raw",
+    "proj"
+  ],
+  "lines": [
+    "mc",
+    "union"
+  ],
+  "profile": "geo10",
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "order": "station-major Z, mm; same-load current minus healthy",
+  "noise_model": "Gaussian delta, diag(2*sigma^2), single-frame sigma=max(0.005*RMS over all free Z per load,0.01 mm) or 0.01 mm fixed",
+  "alpha": 0.05,
+  "B": 9999,
+  "rank1": 9500,
+  "verify": 10000,
+  "batch": 128,
+  "stream": "PCG64 SeedSequence([2026122301,1=cal/2=check/3=pilot,noise index,projection index,*LE32(SHA256(nominal)[0:16])])",
+  "tail": "1+count(cal>=S) <=500 and S>cut and valid_improvement",
+  "union": "ndtri(1-0.05/m)^2",
+  "fit": "A0 common d [0,.8], a*cap^2>1e-14",
+  "ties": "group by residual <= group first + 1e-7 + 1e-10*norm(y), whole groups only up to 3; order exact equal residuals by physical ID text, for display only",
+  "refusal": "invalid context or mask; alarm survives first group overflow",
+  "stress": [
+    "base",
+    "plus",
+    "minus",
+    "opposite",
+    "drift",
+    "support"
+  ],
+  "bootstrap": {
+    "seed": 2026122302,
+    "B": 10000,
+    "unit": "parent",
+    "quantiles": [
+      0.025,
+      0.975
+    ]
+  },
+  "cap": {
+    "cpu_threads": 1,
+    "seconds": 5400,
+    "rss_MiB": 3072,
+    "storage_MiB": 2048
+  },
+  "interval": "known single member Gaussian pivot, 1.959963984540054; no post-selection guarantee; clamp both finite endpoints after inverse mapping to [0,0.8]; preserve [] and null",
+  "estimate": "only on unique lead after alarm",
+  "roster": "25-54",
+  "pilot": [
+    35,
+    44
+  ],
+  "historical": "K4b aggregate only",
+  "trained": false,
+  "baseline_version": "S2-01/A0/1.0.0",
+  "baseline_index_sha256": "39f157113a69068a57b229af1967ab77ad0e5d38b97902019087b904618281be",
+  "baseline_manifest_sha256": "74db5ee088ef59014c0ae1a1e49547747e56869042507463294118fb31d70266",
+  "fields": {
+    "over_budget": "alias of pre_over_budget",
+    "pre_over_budget": "first tie size > 3",
+    "alarm_over_budget": "alarm and refusal due to first group overflow",
+    "pre_groups": "unordered IDs within each ordered pre-alarm rank group"
+  },
+  "regression": {
+    "existing_calibrations": 120,
+    "existing_threshold_rows": 240,
+    "new_draws": 0,
+    "original_cases": 1200,
+    "comparisons": 57600,
+    "seconds": 900,
+    "process_mib": 2048,
+    "storage_mib": 250
+  }
+}

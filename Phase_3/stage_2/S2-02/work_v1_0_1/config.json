@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-24T21:14:12.288714+08:00",
+  "version": "S2-02/1.0.1",
+  "inputs": {
+    "Phase_3/stage_2/S2-02/work/manifest.csv": "28c3bc4e68018c1032ea3505618fe3907c0116185e284984954c9b120df4b4b8",
+    "Phase_3/stage_2/S2-01/work/threshold.py": "fad54f4a99dc26d1f28e18fce3f564529a8364bb5cd6fe55c3c91d7a189f01a3",
+    "Phase_3/stage_2/S2-02/work_v1_0_1/plan.md": "6d04ba89a8be79c8e0760d7aae64e80cc084c35644c717f6731f7a67a9463c9e",
+    "Phase_3/stage_2/S2-02/work_v1_0_1/worker.py": "db7c831094650d207d68bbbc2c3a4cacd1bdc70732d308704cfade3eab368017",
+    "Phase_3/stage_2/S2-02/work_v1_0_1/run.py": "a06f2e1170fe9f2cf566db61d2ce7d96b1c1f772714df5557305a7d995ab9685",
+    "Phase_3/stage_2/S2-02/work_v1_0_1/supplement.py": "618a122c333eb846d0718baad5599dfa6c52712f42a842d1712201ffbbd25531",
+    "Phase_3/stage_2/S2-02/work/core.py": "763c7acd1cdf7c999f253cd05fc1992197b1d6b572217809898e73024c00facd",
+    "Phase_3/stage_2/S2-02/work/worker.py": "748b6ce64537e626c6b693fd9ba7817c7a2c392f668ad8b54402828f1eb943d7",
+    "Phase_3/stage_2/S2-02/work/pipeline.py": "61e16943df1cfa5e154ac34a75e641d305e9c770ebe506cd8050561de68184e5",
+    "Phase_3/stage_2/S2-02/work/gate.json": "0d9f2d63d9d49396a91c59e187b01b3204f2cbd3bac03064217f63db5cc5b25a",
+    "Phase_3/stage_2/S2-02/work/rules.json": "6cb71df06d46830d4aec30185361d27107a05ac268db92d388e4ca3775f5622f",
+    "Phase_3/stage_2/S2-02/work/plan.md": "a43de616eadafcd3c7b5497df6838b8b37fa788a71e08fdeee51cff009cd696e"
+  },
+  "order_seed": [
+    2026122403,
+    "g",
+    2
+  ],
+  "max_wall_s": 600,
+  "max_process_MiB": 1536,
+  "max_increment_MiB": 300,
+  "stress": "balanced station halves",
+  "rms_sigma": 2,
+  "auxiliary_quantile": 0.99,
+  "mode": "observational checks; no switching",
+  "estimators": "S2-02/1.0.0"
+}

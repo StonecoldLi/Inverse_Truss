@@ -1,0 +1,1697 @@
+{
+  "answers": [
+    {
+      "d": 0.0,
+      "member": 0,
+      "token": "h_write"
+    },
+    {
+      "d": 0.0,
+      "member": 0,
+      "token": "h_pre"
+    },
+    {
+      "d": 0.0,
+      "member": 0,
+      "token": "h_post"
+    },
+    {
+      "d": 0.0,
+      "member": 0,
+      "token": "h_reported"
+    },
+    {
+      "d": 0.0,
+      "member": 0,
+      "token": "h_missing"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "lost_rank"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "lost_alarm"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "lost_both"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "post_no"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "known_empty"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "low_hit"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "low_miss"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "unknown_miss"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "reported_early"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "loc_refusal"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "mech_refusal"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "no_update"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "missing"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "unverified_write"
+    },
+    {
+      "d": 0.2,
+      "member": 5,
+      "token": "last_true"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "last_wrong"
+    },
+    {
+      "d": 0.2,
+      "member": 5,
+      "token": "last_right"
+    },
+    {
+      "d": 0.2,
+      "member": 5,
+      "token": "last_abstain"
+    },
+    {
+      "d": 0.2,
+      "member": 1,
+      "token": "seven"
+    }
+  ],
+  "cp_unit_test_upper": 0.999791579807,
+  "events": [
+    {
+      "L1": 0.0,
+      "alarm": null,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "alarm"
+      ],
+      "reason": "over_budget",
+      "receipt": "synthetic/h_pre",
+      "stage": "pre",
+      "status": "over_budget",
+      "token": "h_pre",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.0,
+      "alarm": false,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "ranking"
+      ],
+      "reason": "failed",
+      "receipt": "synthetic/h_post",
+      "stage": "post",
+      "status": "failed",
+      "token": "h_post",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.0,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "ranking"
+      ],
+      "reason": "failed",
+      "receipt": "synthetic/h_reported",
+      "stage": "during",
+      "status": "failed",
+      "token": "h_reported",
+      "version": "1.2"
+    },
+    {
+      "L1": null,
+      "alarm": null,
+      "budget_used": null,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "receipt",
+        "ranking",
+        "alarm",
+        "write"
+      ],
+      "reason": "missing receipt",
+      "receipt": null,
+      "stage": null,
+      "status": "missing",
+      "token": "h_missing",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "ranking"
+      ],
+      "reason": "failed",
+      "receipt": "synthetic/lost_rank",
+      "stage": "post",
+      "status": "failed",
+      "token": "lost_rank",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": null,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "alarm"
+      ],
+      "reason": "over_budget",
+      "receipt": "synthetic/lost_alarm",
+      "stage": "during",
+      "status": "over_budget",
+      "token": "lost_alarm",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": null,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "ranking",
+        "alarm"
+      ],
+      "reason": "failed",
+      "receipt": "synthetic/lost_both",
+      "stage": null,
+      "status": "failed",
+      "token": "lost_both",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": false,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "ranking"
+      ],
+      "reason": "over_budget",
+      "receipt": "synthetic/post_no",
+      "stage": "post",
+      "status": "over_budget",
+      "token": "post_no",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": null,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "alarm"
+      ],
+      "reason": "failed",
+      "receipt": "synthetic/unknown_miss",
+      "stage": "pre",
+      "status": "failed",
+      "token": "unknown_miss",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [],
+      "reason": "over_budget",
+      "receipt": "synthetic/reported_early",
+      "stage": "pre",
+      "status": "over_budget",
+      "token": "reported_early",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [],
+      "reason": "loc_R",
+      "receipt": "synthetic/loc_refusal",
+      "stage": "post",
+      "status": "loc_R",
+      "token": "loc_refusal",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [],
+      "reason": "mech_R",
+      "receipt": "synthetic/mech_refusal",
+      "stage": "post",
+      "status": "mech_R",
+      "token": "mech_refusal",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [],
+      "reason": "no_update",
+      "receipt": "synthetic/no_update",
+      "stage": "post",
+      "status": "no_update",
+      "token": "no_update",
+      "version": "1.2"
+    },
+    {
+      "L1": null,
+      "alarm": null,
+      "budget_used": null,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "receipt",
+        "ranking",
+        "alarm",
+        "write"
+      ],
+      "reason": "missing receipt",
+      "receipt": null,
+      "stage": null,
+      "status": "missing",
+      "token": "missing",
+      "version": "1.2"
+    },
+    {
+      "L1": null,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [
+        "write"
+      ],
+      "reason": "write_unverified",
+      "receipt": "synthetic/unverified_write",
+      "stage": "post",
+      "status": "ok",
+      "token": "unverified_write",
+      "version": "1.2"
+    },
+    {
+      "L1": 0.2,
+      "alarm": true,
+      "budget_used": 2,
+      "config": "S3-02/synthetic/v1_2",
+      "g": "fixture",
+      "missing": [],
+      "reason": "no_update",
+      "receipt": "synthetic/last_abstain",
+      "stage": "post",
+      "status": "no_update",
+      "token": "last_abstain",
+      "version": "1.2"
+    }
+  ],
+  "frozen": "2752426d7e1ebf2ecb5523accaec38d76c39070dfd2b91e53d26972f8d4ac989",
+  "negative_tests": [
+    {
+      "case": "forged_write",
+      "reason": "publication mismatch write"
+    },
+    {
+      "case": "forged_d_hat",
+      "reason": "publication mismatch d_hat"
+    },
+    {
+      "case": "forged_first",
+      "reason": "publication mismatch first"
+    },
+    {
+      "case": "forged_issued",
+      "reason": "publication mismatch issued"
+    },
+    {
+      "case": "forged_group",
+      "reason": "untrusted shortlist"
+    },
+    {
+      "case": "all_zero",
+      "reason": "pilot weights"
+    },
+    {
+      "case": "extra_score_gap",
+      "reason": "inconsistent raw score"
+    },
+    {
+      "case": "invalid_update",
+      "reason": "frozen lines"
+    },
+    {
+      "case": "tampered_cal_column",
+      "reason": "calibration line or rank changed"
+    },
+    {
+      "case": "tampered_cal_cut",
+      "reason": "calibration line or rank changed"
+    },
+    {
+      "case": "tampered_cal_rank",
+      "reason": "calibration line or rank changed"
+    },
+    {
+      "case": "incomplete_cal",
+      "reason": "calibration line or rank changed"
+    },
+    {
+      "case": "duplicate_roster",
+      "reason": "duplicate or empty token"
+    },
+    {
+      "case": "duplicate_attempt",
+      "reason": "duplicate or empty token"
+    },
+    {
+      "case": "duplicate_receipt",
+      "reason": "duplicate or empty token"
+    },
+    {
+      "case": "foreign_key",
+      "reason": "empty roster or foreign row"
+    },
+    {
+      "case": "wrong_M",
+      "reason": "packet domain"
+    },
+    {
+      "case": "missing_truth",
+      "reason": "truth roster mismatch"
+    },
+    {
+      "case": "foreign_truth",
+      "reason": "truth domain"
+    },
+    {
+      "case": "post_freeze_edit",
+      "reason": "decision digest mismatch"
+    }
+  ],
+  "purpose": "synthetic logic checks only",
+  "scored": [
+    {
+      "AP": "NA",
+      "L1": 0.15,
+      "M": 5,
+      "R1": null,
+      "R3": null,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.15,
+      "first": 5,
+      "g": "fixture",
+      "healthy": true,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        5
+      ],
+      "missing": [],
+      "pre": [
+        5
+      ],
+      "pre_hit": null,
+      "reason": null,
+      "receipt": "synthetic/h_write",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 2.0,
+      "token": "h_write",
+      "uncertain_hit": null,
+      "update_check": "agree",
+      "write": 5,
+      "write_class": "wrong",
+      "write_known": true
+    },
+    {
+      "AP": "NA",
+      "L1": 0.0,
+      "M": 5,
+      "R1": null,
+      "R3": null,
+      "alarm": null,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": false,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": true,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [],
+      "missing": [
+        "alarm"
+      ],
+      "pre": [
+        1
+      ],
+      "pre_hit": null,
+      "reason": "over_budget",
+      "receipt": "synthetic/h_pre",
+      "stage": "pre",
+      "status": "over_budget",
+      "submitted": 2.0,
+      "token": "h_pre",
+      "uncertain_hit": null,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "NA",
+      "L1": 0.0,
+      "M": 5,
+      "R1": null,
+      "R3": null,
+      "alarm": false,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": null,
+      "confirmed": false,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": true,
+      "hold": null,
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "ranking"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "failed",
+      "receipt": "synthetic/h_post",
+      "stage": "post",
+      "status": "failed",
+      "submitted": null,
+      "token": "h_post",
+      "uncertain_hit": null,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "NA",
+      "L1": 0.0,
+      "M": 5,
+      "R1": null,
+      "R3": null,
+      "alarm": true,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": null,
+      "confirmed": true,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": true,
+      "hold": null,
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "ranking"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "failed",
+      "receipt": "synthetic/h_reported",
+      "stage": "during",
+      "status": "failed",
+      "submitted": null,
+      "token": "h_reported",
+      "uncertain_hit": null,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "NA",
+      "L1": null,
+      "M": 5,
+      "R1": null,
+      "R3": null,
+      "alarm": null,
+      "alarm_check": "receipt",
+      "budget_used": null,
+      "canonical": null,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": true,
+      "hold": "missing",
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "receipt",
+        "ranking",
+        "alarm",
+        "write"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "missing receipt",
+      "receipt": null,
+      "stage": null,
+      "status": "missing",
+      "submitted": null,
+      "token": "h_missing",
+      "uncertain_hit": null,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "unknown",
+      "write_known": false
+    },
+    {
+      "AP": "1?",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": null,
+      "confirmed": true,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "ranking"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "failed",
+      "receipt": "synthetic/lost_rank",
+      "stage": "post",
+      "status": "failed",
+      "submitted": null,
+      "token": "lost_rank",
+      "uncertain_hit": 0,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "?1",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": null,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": false,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [],
+      "missing": [
+        "alarm"
+      ],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": "over_budget",
+      "receipt": "synthetic/lost_alarm",
+      "stage": "during",
+      "status": "over_budget",
+      "submitted": 2.0,
+      "token": "lost_alarm",
+      "uncertain_hit": 0,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "??",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": null,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": null,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "ranking",
+        "alarm"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "failed",
+      "receipt": "synthetic/lost_both",
+      "stage": null,
+      "status": "failed",
+      "submitted": null,
+      "token": "lost_both",
+      "uncertain_hit": 0,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "0?",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": false,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": null,
+      "confirmed": false,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "ranking"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "over_budget",
+      "receipt": "synthetic/post_no",
+      "stage": "post",
+      "status": "over_budget",
+      "submitted": null,
+      "token": "post_no",
+      "uncertain_hit": 0,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "10",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 1.0986122886681098,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 1.0986122886681098,
+      "issued": [],
+      "missing": [],
+      "pre": [],
+      "pre_hit": 0,
+      "reason": null,
+      "receipt": "synthetic/known_empty",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 1.0986122886681098,
+      "token": "known_empty",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "01",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": false,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 0.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 0.0,
+      "issued": [],
+      "missing": [],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": null,
+      "receipt": "synthetic/low_hit",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 0.0,
+      "token": "low_hit",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "00",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": false,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 0.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 0.0,
+      "issued": [],
+      "missing": [],
+      "pre": [
+        2
+      ],
+      "pre_hit": 0,
+      "reason": null,
+      "receipt": "synthetic/low_miss",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 0.0,
+      "token": "low_miss",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "?0",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": null,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": false,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [],
+      "missing": [
+        "alarm"
+      ],
+      "pre": [
+        2
+      ],
+      "pre_hit": 0,
+      "reason": "failed",
+      "receipt": "synthetic/unknown_miss",
+      "stage": "pre",
+      "status": "failed",
+      "submitted": 2.0,
+      "token": "unknown_miss",
+      "uncertain_hit": 0,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "11",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "receipt",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": true,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [],
+      "missing": [],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": "over_budget",
+      "receipt": "synthetic/reported_early",
+      "stage": "pre",
+      "status": "over_budget",
+      "submitted": 2.0,
+      "token": "reported_early",
+      "uncertain_hit": 0,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "11",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [],
+      "missing": [],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": "loc_R",
+      "receipt": "synthetic/loc_refusal",
+      "stage": "post",
+      "status": "loc_R",
+      "submitted": 2.0,
+      "token": "loc_refusal",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "11",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 1,
+      "R3": 1,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": 1,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        1
+      ],
+      "missing": [],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": "mech_R",
+      "receipt": "synthetic/mech_refusal",
+      "stage": "post",
+      "status": "mech_R",
+      "submitted": 2.0,
+      "token": "mech_refusal",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "11",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 1,
+      "R3": 1,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": 1,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        1
+      ],
+      "missing": [],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": "no_update",
+      "receipt": "synthetic/no_update",
+      "stage": "post",
+      "status": "no_update",
+      "submitted": 2.0,
+      "token": "no_update",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "??",
+      "L1": null,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": null,
+      "alarm_check": "receipt",
+      "budget_used": null,
+      "canonical": null,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": null,
+      "g": "fixture",
+      "healthy": false,
+      "hold": "missing",
+      "independent": null,
+      "issued": [],
+      "missing": [
+        "receipt",
+        "ranking",
+        "alarm",
+        "write"
+      ],
+      "pre": null,
+      "pre_hit": null,
+      "reason": "missing receipt",
+      "receipt": null,
+      "stage": null,
+      "status": "missing",
+      "submitted": null,
+      "token": "missing",
+      "uncertain_hit": 1,
+      "update_check": "forbidden",
+      "write": null,
+      "write_class": "unknown",
+      "write_known": false
+    },
+    {
+      "AP": "11",
+      "L1": null,
+      "M": 5,
+      "R1": 1,
+      "R3": 1,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.15,
+      "first": 1,
+      "g": "fixture",
+      "healthy": false,
+      "hold": "write_unverified",
+      "independent": 2.0,
+      "issued": [
+        1
+      ],
+      "missing": [
+        "write"
+      ],
+      "pre": [
+        1
+      ],
+      "pre_hit": 1,
+      "reason": "write_unverified",
+      "receipt": "synthetic/unverified_write",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 2.0,
+      "token": "unverified_write",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": 1,
+      "write_class": "unknown",
+      "write_known": false
+    },
+    {
+      "AP": "10",
+      "L1": 0.35,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.15,
+      "first": 1,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        1
+      ],
+      "missing": [],
+      "pre": [
+        1
+      ],
+      "pre_hit": 0,
+      "reason": null,
+      "receipt": "synthetic/last_true",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 2.0,
+      "token": "last_true",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": 1,
+      "write_class": "wrong",
+      "write_known": true
+    },
+    {
+      "AP": "10",
+      "L1": 0.35,
+      "M": 5,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.15,
+      "first": 5,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        5
+      ],
+      "missing": [],
+      "pre": [
+        5
+      ],
+      "pre_hit": 0,
+      "reason": null,
+      "receipt": "synthetic/last_wrong",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 2.0,
+      "token": "last_wrong",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": 5,
+      "write_class": "wrong",
+      "write_known": true
+    },
+    {
+      "AP": "11",
+      "L1": 0.05000000000000002,
+      "M": 5,
+      "R1": 1,
+      "R3": 1,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": 0.05000000000000002,
+      "d_hat": 0.15,
+      "first": 5,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        5
+      ],
+      "missing": [],
+      "pre": [
+        5
+      ],
+      "pre_hit": 1,
+      "reason": null,
+      "receipt": "synthetic/last_right",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 2.0,
+      "token": "last_right",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": 5,
+      "write_class": "right",
+      "write_known": true
+    },
+    {
+      "AP": "11",
+      "L1": 0.2,
+      "M": 5,
+      "R1": 1,
+      "R3": 1,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.0,
+      "first": 5,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        5
+      ],
+      "missing": [],
+      "pre": [
+        5
+      ],
+      "pre_hit": 1,
+      "reason": "no_update",
+      "receipt": "synthetic/last_abstain",
+      "stage": "post",
+      "status": "no_update",
+      "submitted": 2.0,
+      "token": "last_abstain",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": null,
+      "write_class": "none",
+      "write_known": true
+    },
+    {
+      "AP": "10",
+      "L1": 0.35,
+      "M": 7,
+      "R1": 0,
+      "R3": 0,
+      "alarm": true,
+      "alarm_check": "agree",
+      "budget_used": 2,
+      "canonical": 2.0,
+      "confirmed": null,
+      "correct_error": null,
+      "d_hat": 0.15,
+      "first": 7,
+      "g": "fixture",
+      "healthy": false,
+      "hold": null,
+      "independent": 2.0,
+      "issued": [
+        7
+      ],
+      "missing": [],
+      "pre": [
+        7
+      ],
+      "pre_hit": 0,
+      "reason": null,
+      "receipt": "synthetic/seven",
+      "stage": "post",
+      "status": "ok",
+      "submitted": 2.0,
+      "token": "seven",
+      "uncertain_hit": 0,
+      "update_check": "agree",
+      "write": 7,
+      "write_class": "wrong",
+      "write_known": true
+    }
+  ],
+  "summary": {
+    "AP": {
+      "00": 1,
+      "01": 1,
+      "0?": 1,
+      "10": 4,
+      "11": 7,
+      "1?": 1,
+      "?0": 1,
+      "?1": 1,
+      "??": 2
+    },
+    "N": 24,
+    "R1": 5,
+    "R3_bounds": [
+      0.2631578947368421,
+      0.3157894736842105
+    ],
+    "alpha_bounds": [
+      0.4,
+      0.8
+    ],
+    "conditional_mae": null,
+    "conditional_n": 1,
+    "damage": 19,
+    "damage_L1": null,
+    "f": 2,
+    "failed": 5,
+    "health_write": 1,
+    "health_write_unknown": 1,
+    "healthy": 5,
+    "healthy_L1": null,
+    "hits": 5,
+    "hold": [
+      "h_missing",
+      "missing",
+      "unverified_write"
+    ],
+    "loc_R": 1,
+    "loss_denominator": 17,
+    "mech_R": 1,
+    "missing": 2,
+    "no_update": 2,
+    "over_budget": 4,
+    "u": 2,
+    "uncertain_hit": 1,
+    "writes": {
+      "none": 13,
+      "right": 1,
+      "unknown": 2,
+      "wrong": 3
+    }
+  },
+  "threshold": {
+    "old_release": [
+      {
+        "alarm": true,
+        "d_hat": 0.15,
+        "first": 1,
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "status": "ok",
+        "write": 1
+      },
+      {
+        "alarm": true,
+        "d_hat": 0.15,
+        "first": 1,
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "status": "ok",
+        "write": 1
+      }
+    ],
+    "tests": [
+      {
+        "alarm": false,
+        "alarm_check": "agree",
+        "case": "equal",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": null,
+        "issued": [],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0,
+        "status": "ok",
+        "submitted": 1.0,
+        "tau": 1.0,
+        "update_check": "agree",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": false,
+        "alarm_check": "agree",
+        "case": "below",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": null,
+        "issued": [],
+        "pre": [
+          1
+        ],
+        "recomputed": 0.9999999999999999,
+        "status": "ok",
+        "submitted": 0.9999999999999999,
+        "tau": 1.0,
+        "update_check": "agree",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": true,
+        "alarm_check": "agree",
+        "case": "above",
+        "confirmed": null,
+        "d_hat": 0.15,
+        "first": 1,
+        "hold": null,
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0000000000000002,
+        "status": "ok",
+        "submitted": 1.0000000000000002,
+        "tau": 1.0,
+        "update_check": "agree",
+        "update_tau": 1.0,
+        "write": 1
+      },
+      {
+        "alarm": true,
+        "alarm_check": "agree",
+        "case": "equal_update",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": 1,
+        "hold": null,
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0,
+        "status": "ok",
+        "submitted": 1.0,
+        "tau": 0.0,
+        "update_check": "agree",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": null,
+        "alarm_check": "contradiction",
+        "case": "false_positive_1e-10",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": "alarm",
+        "issued": [],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0,
+        "status": "ok",
+        "submitted": 1.0000000001,
+        "tau": 1.0,
+        "update_check": "contradiction",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": true,
+        "alarm_check": "contradiction",
+        "case": "true_receipt_preserved",
+        "confirmed": true,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": "alarm",
+        "issued": [],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0,
+        "status": "ok",
+        "submitted": 1.0000000001,
+        "tau": 1.0,
+        "update_check": "contradiction",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": null,
+        "alarm_check": "contradiction",
+        "case": "false_negative_ulp",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": "alarm",
+        "issued": [],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0000000000000002,
+        "status": "ok",
+        "submitted": 1.0,
+        "tau": 1.0,
+        "update_check": "contradiction",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": true,
+        "alarm_check": "agree",
+        "case": "same_side",
+        "confirmed": null,
+        "d_hat": 0.15,
+        "first": 1,
+        "hold": null,
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0,
+        "status": "ok",
+        "submitted": 1.0000000001,
+        "tau": 0.5,
+        "update_check": "agree",
+        "update_tau": 0.75,
+        "write": 1
+      },
+      {
+        "alarm": true,
+        "alarm_check": "agree",
+        "case": "update_only",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": 1,
+        "hold": "update",
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0,
+        "status": "ok",
+        "submitted": 1.0000000001,
+        "tau": 0.0,
+        "update_check": "contradiction",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": true,
+        "alarm_check": "agree",
+        "case": "update_reverse",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": 1,
+        "hold": "update",
+        "issued": [
+          1
+        ],
+        "pre": [
+          1
+        ],
+        "recomputed": 1.0000000000000002,
+        "status": "ok",
+        "submitted": 1.0,
+        "tau": 0.0,
+        "update_check": "contradiction",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": true,
+        "alarm_check": "receipt_conflict",
+        "case": "retained_alarm",
+        "confirmed": true,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": "alarm",
+        "issued": [],
+        "pre": [
+          1
+        ],
+        "recomputed": 0.0,
+        "status": "ok",
+        "submitted": 0.0,
+        "tau": 1.0,
+        "update_check": "agree",
+        "update_tau": 1.0,
+        "write": null
+      },
+      {
+        "alarm": null,
+        "alarm_check": "unresolved",
+        "case": "tiny_multi",
+        "confirmed": null,
+        "d_hat": 0.0,
+        "first": null,
+        "hold": "alarm",
+        "issued": [],
+        "pre": [
+          1,
+          2
+        ],
+        "recomputed": 0.0,
+        "status": "ok",
+        "submitted": 1e-100,
+        "tau": 1e-150,
+        "update_check": "unresolved",
+        "update_tau": 1e-150,
+        "write": null
+      }
+    ]
+  }
+}

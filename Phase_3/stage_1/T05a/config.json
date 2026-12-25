@@ -1,0 +1,115 @@
+{
+  "version": "T05a-1.0",
+  "parent": "dev_C2_S1_01",
+  "members": [
+    "322",
+    "233",
+    "47",
+    "127"
+  ],
+  "seed": null,
+  "ratios": {
+    "pilot": [
+      0,
+      0.001,
+      -0.001,
+      0.002,
+      -0.002
+    ],
+    "expanded": [
+      0.005,
+      -0.005,
+      0.01,
+      -0.01,
+      0.02,
+      -0.02
+    ]
+  },
+  "d": [
+    0,
+    0.1,
+    0.25
+  ],
+  "loads": [
+    "C06",
+    "C11",
+    "WX",
+    "WmX",
+    "C05",
+    "T05",
+    "C15",
+    "T15",
+    "C30",
+    "T30"
+  ],
+  "controlled_beta": [
+    0.05,
+    0.15,
+    0.3
+  ],
+  "mesh": [
+    4,
+    8,
+    16
+  ],
+  "steps": [
+    4,
+    8,
+    16
+  ],
+  "angle_degree": 6,
+  "quadrature": 12,
+  "iteration_limit": 12,
+  "residual_tol": 5e-11,
+  "gauge_projection_m": 0.1,
+  "cutoff_abs_fiber": 0.002,
+  "reference_K": 1,
+  "single_read_sd": {
+    "reaction_N": 50,
+    "dx_mm": 0.02,
+    "dy_mm": 0.05,
+    "mid_mm": 0.05,
+    "plus_ue": 5,
+    "minus_ue": 5,
+    "mean_ue": 3.5355339059327373,
+    "diff_ue": 7.0710678118654755,
+    "center_ue": 3.5355339059327373,
+    "flex_ue": 3.5355339059327373
+  },
+  "near_zero_sd": 1,
+  "relative_limit": 0.01,
+  "absolute_sd_fraction": 0.1,
+  "z_interval": 2,
+  "geometry_planes": [
+    "u",
+    "v"
+  ],
+  "hardware": "two orthogonal diameters, dedicated axial 100 mm projected mid-gauges",
+  "threads": 1,
+  "force_pairs": [
+    [
+      "WX",
+      "WmX"
+    ],
+    [
+      "C06",
+      "C11"
+    ],
+    [
+      "C06",
+      "WX"
+    ],
+    [
+      "C05",
+      "T05"
+    ],
+    [
+      "C15",
+      "T15"
+    ],
+    [
+      "C30",
+      "T30"
+    ]
+  ]
+}

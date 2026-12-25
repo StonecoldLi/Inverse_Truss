@@ -1,0 +1,15 @@
+{
+  "version":"S2-03/1.1.0",
+  "original":"d2c3d76bb0715388df955ad66c30c23a0b0375b9ba37de49c1a09f10701880fe",
+  "review":"ae509af2e37382b05dea0f40611aa50b89759f0ce252d1fab44b2f5a48ba762c",
+  "engine":"S2-01/A0/1.0.0",
+  "new":["main10_pool_tri","main10_one_tri"],
+  "reopt":["axis_reopt","axis_reseat","pool_reopt","z_reopt"],
+  "precision":["equal","mid","fixed"],
+  "repeat":[1,10,25,100],
+  "noise_key":[2026122603,"g","j","repeat=2,3"],
+  "threshold":[2026122301,"stream",2,0,"model_id_first128_u4le"],
+  "mc":[9999,9500,10000],
+  "bootstrap":[2026122504,10000],
+  "budget":{"processes":4,"thread":1,"single_mib":3584,"total_mib":10240,"wall_s":5400,"storage_mib":6144}
+}

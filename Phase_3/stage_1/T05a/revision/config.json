@@ -1,0 +1,185 @@
+{
+  "parent": "dev_C2_S1_01",
+  "reuse": "controlled_only",
+  "seed": null,
+  "original_hash": "20140c5174d394bf1f7b345062522ad479420a953db9edd716b63dd52b2b5e94",
+  "input_config": {
+    "version": "T05a-1.0",
+    "parent": "dev_C2_S1_01",
+    "members": [
+      "322",
+      "233",
+      "47",
+      "127"
+    ],
+    "seed": null,
+    "ratios": {
+      "pilot": [
+        0,
+        0.001,
+        -0.001,
+        0.002,
+        -0.002
+      ],
+      "expanded": [
+        0.005,
+        -0.005,
+        0.01,
+        -0.01,
+        0.02,
+        -0.02
+      ]
+    },
+    "d": [
+      0,
+      0.1,
+      0.25
+    ],
+    "loads": [
+      "C06",
+      "C11",
+      "WX",
+      "WmX",
+      "C05",
+      "T05",
+      "C15",
+      "T15",
+      "C30",
+      "T30"
+    ],
+    "controlled_beta": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "mesh": [
+      4,
+      8,
+      16
+    ],
+    "steps": [
+      4,
+      8,
+      16
+    ],
+    "angle_degree": 6,
+    "quadrature": 12,
+    "iteration_limit": 12,
+    "residual_tol": 1e-12,
+    "gauge_projection_m": 0.1,
+    "cutoff_abs_fiber": 0.002,
+    "reference_K": 1,
+    "single_read_sd": {
+      "reaction_N": 50,
+      "dx_mm": 0.02,
+      "dy_mm": 0.05,
+      "mid_mm": 0.05,
+      "plus_ue": 5,
+      "minus_ue": 5,
+      "mean_ue": 3.5355339059327373,
+      "diff_ue": 7.0710678118654755,
+      "center_ue": 3.5355339059327373,
+      "flex_ue": 3.5355339059327373
+    },
+    "near_zero_sd": 1,
+    "relative_limit": 0.01,
+    "absolute_sd_fraction": 0.1,
+    "z_interval": 2,
+    "geometry_planes": [
+      "u",
+      "v"
+    ],
+    "hardware": "two orthogonal diameters, dedicated axial 100 mm projected mid-gauges",
+    "threads": 1,
+    "force_pairs": [
+      [
+        "WX",
+        "WmX"
+      ],
+      [
+        "C06",
+        "C11"
+      ],
+      [
+        "C06",
+        "WX"
+      ],
+      [
+        "C05",
+        "T05"
+      ],
+      [
+        "C15",
+        "T15"
+      ],
+      [
+        "C30",
+        "T30"
+      ]
+    ]
+  },
+  "mesh_and_step_rechecks": [
+    [
+      8,
+      16
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      16,
+      16
+    ]
+  ],
+  "native_segments": [
+    32,
+    64,
+    128
+  ],
+  "native_steps": 16,
+  "source_snapshot": "d95cd1ffea78d9757a2ab611eceac39b4528e707ee9c1652d55b45c6762315e4",
+  "kappa": {
+    "322": {
+      "review": 0.5011,
+      "section": 0.5011,
+      "cowper": 0.5317380916115749
+    },
+    "233": {
+      "review": 0.5011,
+      "section": 0.5011,
+      "cowper": 0.5317380916115749
+    },
+    "47": {
+      "review": 0.5011,
+      "section": 0.50128,
+      "cowper": 0.5319215085409166
+    },
+    "127": {
+      "review": 0.5011,
+      "section": 0.50128,
+      "cowper": 0.5319215085409166
+    }
+  },
+  "axes": [
+    1,
+    2
+  ],
+  "angle_deg": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90
+  ],
+  "sd_multiplier": [
+    0.5,
+    1,
+    2
+  ],
+  "hypotheses_per_rod_load": 33,
+  "oracle_D_threshold": 4.0,
+  "server_scope": "development only"
+}

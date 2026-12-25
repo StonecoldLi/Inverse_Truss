@@ -1,0 +1,62 @@
+{
+  "version": "closeout-1",
+  "graph": "dev_C2_S1_01",
+  "seed": null,
+  "members": [
+    322,
+    233,
+    47,
+    127
+  ],
+  "loads": [
+    "C06",
+    "WX"
+  ],
+  "d": [
+    0,
+    0.1,
+    0.25
+  ],
+  "abs_bow": [
+    0,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "factor": [
+    0.99,
+    1,
+    1.01
+  ],
+  "noise_ue": 5,
+  "sd_end_mm": 0.02,
+  "sd_y_mm": 0.05,
+  "within_frame": 0.1,
+  "drift_ue": 1,
+  "drift_end_mm": 0.002,
+  "quantile": 0.995,
+  "force_guard_N": 2,
+  "force_bound_N": 50,
+  "inputs": [
+    "native.py",
+    "split.csv",
+    "native_fields.csv",
+    "limit_fields.csv",
+    "native_summary.json",
+    "limit_summary.json",
+    "states.csv",
+    "joint_extra.csv",
+    "midpoint.csv",
+    "gauges.csv",
+    "balance_boxes.csv",
+    "balance_limits.csv",
+    "band_limits.csv",
+    "observation_template.csv",
+    "native_contrasts.csv",
+    "limit_contrasts.csv",
+    "round_dependence.csv",
+    "results.csv"
+  ]
+}

@@ -5,3 +5,10 @@
 /Phase_1/probes/p1_a3b_mst_reconcile/neutral/03_box_truss.json -text
 /Phase_1/MST_ref_data_v2/02_l_saddle/model.dat -text
 /Phase_1/MST_ref_data_v2/03_box_truss/model.dat -text
+
+# The S3-02 gate checks exact source digests and fixture bytes on every OS.
+/Phase_3/stage_3/S3-02/work/v1_1/integrals.py -text
+/Phase_3/stage_3/S3-02/work/v1_1/scorer.py -text
+/Phase_3/stage_3/S3-02/work/v1_1/evaluation/check_input.py -text
+/Phase_3/stage_3/S3-02/work/v1_2/fixture_frozen.json -text
+/Phase_3/stage_3/S3-02/work/v1_2/fixtures.json -text

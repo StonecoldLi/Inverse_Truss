@@ -21,6 +21,12 @@ dist/
 /Phase_2/stage_3/07/test/
 /Phase_3/stage_1/*/labels/
 /Phase_3/stage_1/*/submitted/
+/Phase_3/stage_*/**/logs/
+/Phase_3/stage_*/**/attempt*/
+/Phase_3/stage_*/**/launch_sources/
+/Phase_3/stage_*/**/*.jsonl
+/Phase_3/stage_*/**/*.csv
+/Phase_3/stage_1/T06-A/dev_*/
 runs/
 outputs/
 results/

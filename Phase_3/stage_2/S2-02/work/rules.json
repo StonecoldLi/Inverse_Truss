@@ -1,0 +1,52 @@
+{
+  "version": "S2-02/1.0.0",
+  "source": "S2-01/A0/1.0.0",
+  "alpha": 0.05,
+  "B": 9999,
+  "rank": 9500,
+  "verify": 10000,
+  "methods": [
+    "A0",
+    "Class2",
+    "Class4"
+  ],
+  "reference": [
+    "nominal",
+    "paired",
+    "joint"
+  ],
+  "bias_sigma": [
+    2,
+    -2
+  ],
+  "levels": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.35,
+    0.5,
+    0.8
+  ],
+  "seeds": {
+    "pair": 2026122402,
+    "permute": 2026122403,
+    "mc": 2026122301,
+    "bootstrap": 2026122404
+  },
+  "draws": 10000,
+  "reps": 3,
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "branch": "mixGain p and geo10 Z separately",
+  "ties": "S2-01 full groups of 3; discrete loss tolerance 1e-10+1e-12*abs(max logW)",
+  "cost": {
+    "seconds": 5400,
+    "mib": 3072,
+    "storage_mib": 2048
+  },
+  "fit": false,
+  "third_load": false
+}

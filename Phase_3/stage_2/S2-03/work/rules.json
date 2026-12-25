@@ -1,0 +1,63 @@
+{
+  "version": "S2-03/1.0.0",
+  "engine": "S2-01/A0/1.0.0",
+  "design": "25% equal role weights greedy log(1+energy), frozen using main",
+  "loads": [
+    "C06",
+    "W+X"
+  ],
+  "nominal_rate": 10,
+  "rates": [
+    10,
+    1,
+    25,
+    100
+  ],
+  "base": [
+    "geo",
+    "z",
+    "site",
+    "axis",
+    "rand",
+    "pool",
+    "one",
+    "random",
+    "xyz",
+    "z3"
+  ],
+  "rates_only": [
+    "z",
+    "site",
+    "axis",
+    "rand",
+    "pool",
+    "xyz",
+    "z3"
+  ],
+  "precision": [
+    "equal",
+    "mid",
+    "fixed"
+  ],
+  "alpha": 0.05,
+  "cal": 9999,
+  "rank": 9500,
+  "verify": 10000,
+  "batch": 128,
+  "seeds": {
+    "mc": 2026122301,
+    "layout": 2026122501,
+    "noise": 2026122502,
+    "perm": 2026122503,
+    "bootstrap": 2026122504
+  },
+  "budget": {
+    "max_processes": 6,
+    "single_thread": true,
+    "seconds": 9000,
+    "memory_mib": 3584,
+    "total_mib": 10240,
+    "storage_mib": 12288
+  },
+  "bootstrap": 10000
+}
