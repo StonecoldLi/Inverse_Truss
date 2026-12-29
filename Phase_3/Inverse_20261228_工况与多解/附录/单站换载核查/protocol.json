@@ -1,0 +1,93 @@
+{
+  "locked_at": "2026-12-28T05:22:01.960777+00:00",
+  "main": 6107,
+  "check": 6108,
+  "ncal": 262144,
+  "healthy": 262144,
+  "population": 524288,
+  "permember": 65536,
+  "fixed": 65536,
+  "id1": 38,
+  "damage_rate": 0.175,
+  "eta": 0.1,
+  "quantile": 0.96,
+  "intervals": 3630,
+  "alpha": 0.05,
+  "batch": 16384,
+  "designs": [
+    {
+      "key": "Budget_020",
+      "compare": "search_k4",
+      "origin": "main",
+      "g": 100,
+      "P_kN": 10.0,
+      "load_nodes1": [
+        4,
+        11,
+        13,
+        17
+      ],
+      "down_kN": [
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "stations1": [
+        12
+      ],
+      "axes": "XYZ",
+      "sigma": 1.25,
+      "r": 16,
+      "k": 4,
+      "p": 1,
+      "n": 17,
+      "scalar_reads": 384,
+      "threshold": -0.39820075210506695
+    },
+    {
+      "key": "Budget_022",
+      "compare": "search_k8",
+      "origin": "main",
+      "g": 100,
+      "P_kN": 10.0,
+      "load_nodes1": [
+        4,
+        7,
+        8,
+        10,
+        11,
+        13,
+        16,
+        17
+      ],
+      "down_kN": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "stations1": [
+        12
+      ],
+      "axes": "XYZ",
+      "sigma": 1.25,
+      "r": 8,
+      "k": 8,
+      "p": 1,
+      "n": 17,
+      "scalar_reads": 384,
+      "threshold": -0.379451130834836
+    }
+  ],
+  "digests": {
+    "plans/Budget.json": "751cbe87aebde3ee1f016a792fc6943aee50a6096bf7c2b0bbd8ffc3a13fe3c5",
+    "结果/Budget.csv": "b5d4dda61b6a8983aa2c2a07f0a09bc0443cb51556cd6276e7fee8ffde4848e0",
+    "input/G100.npz": "e3aa5d7dd0c669e81ab78272dffb9f536c47fe01683c909590897e90b293a1cb",
+    "附录/单站换载核查/设计说明.md": "a10683e129d63bd531c86d17630831ed65f61bda6208353958cf00e3b9c1c61b"
+  }
+}

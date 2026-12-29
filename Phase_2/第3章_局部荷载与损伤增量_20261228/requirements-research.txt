@@ -1,0 +1,9 @@
+# Use Python 3.10 or 3.11 x64. The reference runs used the CPU operations of Torch 2.5.1+cu121.
+-r requirements.txt
+torch==2.5.1
+mpmath==1.3.0
+numba==0.61.2
+llvmlite==0.44.0
+# pandas 3.0.1 ran in a separate interpreter. pandas 2.x can be used with Python 3.10 for aggregation.
+pandas>=2.2,<3.1
+

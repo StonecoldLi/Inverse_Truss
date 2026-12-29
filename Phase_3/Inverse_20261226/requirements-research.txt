@@ -1,0 +1,6 @@
+# Tested on Windows, Python 3.10.21 x64. Original accelerator build: torch 2.5.1+cu121.
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.9
+Pillow==12.3.0
+torch==2.5.1

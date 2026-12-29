@@ -1,0 +1,4 @@
+-r requirements.txt
+# CPU is supported. The author's GPU environment used the cu121 build of 2.5.1.
+torch==2.5.1
+matplotlib==3.10.9

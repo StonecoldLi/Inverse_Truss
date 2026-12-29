@@ -1,0 +1,81 @@
+{
+ "pop": 2040,
+ "ncal": 2000,
+ "ntest": 10000,
+ "ps": [
+  9
+ ],
+ "designs": [
+  {
+   "key": "C3_p9",
+   "noise_width": 27,
+   "eta": 0.0,
+   "frame_sd": 1.25,
+   "g": 100,
+   "P_kN": 9.95,
+   "load_nodes1": [
+    4,
+    5,
+    9,
+    10,
+    13,
+    14,
+    16,
+    17
+   ],
+   "down_kN": [
+    9.95,
+    9.95,
+    9.95,
+    9.95,
+    9.95,
+    9.95,
+    9.95,
+    9.95
+   ],
+   "stations1": [
+    11,
+    7,
+    18,
+    3,
+    21,
+    8,
+    15,
+    6,
+    12
+   ],
+   "axes": "XYZ",
+   "sigma": 1.25,
+   "r": 8,
+   "k": 8,
+   "p": 9,
+   "n": 17,
+   "scalar_reads": 3456
+  }
+ ],
+ "loops": 20,
+ "coverage": [
+  0.99,
+  0.975,
+  0.975,
+  0.975
+ ],
+ "amplitude": 0.98,
+ "conditions": [
+  "clean",
+  "force",
+  "temp",
+  "support",
+  "all",
+  "drift"
+ ],
+ "forms": [
+  "healthy",
+  "single",
+  "double",
+  "triple"
+ ],
+ "M": 96,
+ "MC": 24,
+ "plan": "9ea7db37d89172026054929b17cc9fc6d38cd777d868fb81a475600f680765bb"
+}

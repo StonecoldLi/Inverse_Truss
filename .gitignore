@@ -18,6 +18,18 @@ dist/
 /dataset/
 /datasets/
 /stage_4/Dataset/
+/Phase_4/Dataset/
+/Phase_4/Fusion_*/work/
+/Phase_4/Fusion_*/phase2_inputs/
+/Phase_4/Fusion_*/lab_transfer/*.csv
+/Phase_3/Inverse_*/run/
+/Phase_3/Inverse_*/input/
+/Phase_3/Inverse_*/结果/
+/Phase_3/Inverse_*/核查/
+/Phase_3/多杆组合核查_*/*.csv
+/Phase_2/第3章_*/sandbox/
+_qa/
+*.zip
 /Phase_2/stage_3/07/test/
 /Phase_3/stage_1/*/labels/
 /Phase_3/stage_1/*/submitted/
@@ -30,6 +42,7 @@ dist/
 runs/
 outputs/
 results/
+!/docs/results/
 cache/
 sealed/
 vault/

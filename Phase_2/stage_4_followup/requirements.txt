@@ -1,0 +1,5 @@
+# Verified on CPython 3.10.21 (Windows, x64). FE uses just NumPy and SciPy.
+numpy==2.2.6
+scipy==1.15.3
+# CPU inference for gnn, v4, v64, learned. Training used +cu121.
+torch==2.5.1

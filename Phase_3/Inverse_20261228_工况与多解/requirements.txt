@@ -1,0 +1,3 @@
+# Standalone inference and verification of the examples. Tested in Python 3.10.21.
+numpy==2.2.6
+scipy==1.15.3

@@ -1,0 +1,4 @@
+# Tested base solver, Windows x64 with CPython 3.10.21.
+numpy==2.2.6
+scipy==1.15.3
+
